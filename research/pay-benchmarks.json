@@ -1,0 +1,132 @@
+{
+  "checked": "2026-11-28",
+  "geography": "Andhra Pradesh rural; packing listing in Guntur",
+  "rates": {
+    "Agriculture": {
+      "label": "Farm work",
+      "min": 530,
+      "max": 690,
+      "unit": "per day",
+      "source": "https://labourbureau.gov.in/rural-wages",
+      "period": "Jan 2026",
+      "basis": "General agricultural labour and harvesting; AP rural, Jan 2026",
+      "reference": [
+        599.44,
+        623.74
+      ],
+      "method": "SETUVA planning band: 90% of lower reference to 110% of upper reference, rounded outward to 10 INR. Not a measured market range."
+    },
+    "Cleaning": {
+      "label": "Cleaning",
+      "min": 410,
+      "max": 510,
+      "unit": "per day",
+      "source": "https://labourbureau.gov.in/rural-wages",
+      "period": "Jan 2026",
+      "basis": "Sweeping/cleaning; AP rural, Jan 2026",
+      "reference": [
+        462,
+        462
+      ],
+      "method": "SETUVA planning band: 90% of lower reference to 110% of upper reference, rounded outward to 10 INR. Not a measured market range."
+    },
+    "Gardening": {
+      "label": "Gardening",
+      "min": 520,
+      "max": 650,
+      "unit": "per day",
+      "source": "https://labourbureau.gov.in/rural-wages",
+      "period": "Jan 2026",
+      "basis": "Horticulture proxy, not urban gardening quotes; AP rural, Jan 2026",
+      "reference": [
+        583.36,
+        583.36
+      ],
+      "method": "SETUVA planning band: 90% of lower reference to 110% of upper reference, rounded outward to 10 INR. Not a measured market range."
+    },
+    "Loading": {
+      "label": "Loading / unloading",
+      "min": 520,
+      "max": 650,
+      "unit": "per day",
+      "source": "https://labourbureau.gov.in/rural-wages",
+      "period": "Jan 2026",
+      "basis": "Non-agricultural labour including porters/loaders; AP rural, Jan 2026",
+      "reference": [
+        583.31,
+        583.31
+      ],
+      "method": "SETUVA planning band: 90% of lower reference to 110% of upper reference, rounded outward to 10 INR. Not a measured market range."
+    },
+    "General Help": {
+      "label": "General help",
+      "min": 520,
+      "max": 650,
+      "unit": "per day",
+      "source": "https://labourbureau.gov.in/rural-wages",
+      "period": "Jan 2026",
+      "basis": "Non-agricultural labour proxy, not task-specific; AP rural, Jan 2026",
+      "reference": [
+        583.31,
+        583.31
+      ],
+      "method": "SETUVA planning band: 90% of lower reference to 110% of upper reference, rounded outward to 10 INR. Not a measured market range."
+    },
+    "Construction": {
+      "label": "Construction helper",
+      "min": 520,
+      "max": 650,
+      "unit": "per day",
+      "source": "https://labourbureau.gov.in/rural-wages",
+      "period": "Jan 2026",
+      "basis": "Construction workers; AP rural, Jan 2026",
+      "reference": [
+        583.68,
+        583.68
+      ],
+      "method": "SETUVA planning band: 90% of lower reference to 110% of upper reference, rounded outward to 10 INR. Not a measured market range."
+    },
+    "Electrician": {
+      "label": "Electrician",
+      "min": 650,
+      "max": 810,
+      "unit": "per day",
+      "source": "https://labourbureau.gov.in/rural-wages",
+      "period": "Jan 2026",
+      "basis": "Electrician; AP rural, Jan 2026",
+      "reference": [
+        730.04,
+        730.04
+      ],
+      "method": "SETUVA planning band: 90% of lower reference to 110% of upper reference, rounded outward to 10 INR. Not a measured market range."
+    },
+    "Plumber": {
+      "label": "Plumber",
+      "min": 660,
+      "max": 820,
+      "unit": "per day",
+      "source": "https://labourbureau.gov.in/rural-wages",
+      "period": "Jan 2026",
+      "basis": "Plumbers; AP rural, Jan 2026",
+      "reference": [
+        740.32,
+        740.32
+      ],
+      "method": "SETUVA planning band: 90% of lower reference to 110% of upper reference, rounded outward to 10 INR. Not a measured market range."
+    },
+    "Packing": {
+      "label": "Packing",
+      "min": 550,
+      "max": 640,
+      "unit": "per day equivalent",
+      "source": "https://www.workindia.in/jobs/packing_helper-guntur-guntur-6917234/",
+      "period": "2025 listing",
+      "basis": "Guntur advertisement: 14,500–16,500 INR/month. Date displayed inconsistently as 10/4/2025 and 4/10/2025; year only retained. Availability unverified.",
+      "reference": [
+        14500,
+        16500
+      ],
+      "method": "Monthly advertised range divided by an assumed 26 working days, rounded outward to 10 INR. Not an actual daily offer; leave, benefits, overtime and hours not inferred."
+    }
+  }
+}

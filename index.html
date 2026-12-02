@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SETUVA — India's AI-Powered Recruitment Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{
+  --blue:#245FC5; --blue-dark:#19499C; --blue-light:#EAF0FB; --navy:#292F35;
+  --bg:#F2F3F2; --card:#FFFFFF; --text:#292F35; --muted:#626D72; --border:#DCE1DF;
+  --green:#20764E; --orange:#D96820; --amber:#D96820; --red:#EF4444; --radius:16px;
+}
+[data-theme="dark"]{ --bg:#191E21; --card:#242B2E; --text:#EDF1EF; --muted:#AFBBB6; --border:#3A4543; --blue:#82ADFA; --blue-dark:#A4C4FF; --blue-light:#293B51; --green:#7BD4A5; --orange:#FFA56F; --amber:#FFA56F; --navy:#EDF1EF; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none}
+input,select,textarea{font-family:inherit;font-size:15px}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:99px}
+/* Header */
+.topbar{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+.topbar-inner{max-width:1280px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#20764E,#245FC5);display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px}
+.logo span em{font-style:normal;color:var(--blue)}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links button{background:transparent;padding:8px 14px;border-radius:99px;font-weight:600;color:var(--muted);font-size:14px}
+.nav-links button:hover,.nav-links button.active{background:var(--blue-light);color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;transition:.15s}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:var(--blue-dark)}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+.btn-sm{padding:7px 14px;font-size:13px}
+.btn-green{background:var(--green);color:#fff}
+.icon-btn{width:38px;height:38px;border-radius:99px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--border);position:relative}
+.badge-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;background:var(--red);border-radius:99px;border:2px solid var(--card)}
+/* Hero */
+.hero{max-width:1280px;margin:0 auto;padding:48px 20px 24px;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.nav-links{display:none}}
+.hero h1{font-size:clamp(32px,5vw,56px);line-height:1.05;letter-spacing:-.03em;font-weight:900}
+.hero h1 span{background:linear-gradient(90deg,#20764E,#245FC5);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:17px;margin:16px 0 24px;max-width:560px}
+.search-box{background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px;display:flex;gap:6px;box-shadow:0 8px 30px rgba(11,95,255,.08)}
+.search-box input{flex:1;border:none;outline:none;background:transparent;padding:10px 14px;color:var(--text);min-width:0}
+.search-box select{border:none;outline:none;background:transparent;color:var(--muted);font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{padding:7px 12px;border-radius:99px;background:var(--card);border:1px solid var(--border);font-size:13px;font-weight:600;color:var(--muted)}
+.chip.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.stats{display:flex;gap:24px;margin-top:28px;flex-wrap:wrap}
+.stat b{font-size:22px;display:block}.stat span{color:var(--muted);font-size:13px}
+.hero-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:20px;box-shadow:0 20px 60px rgba(15,27,46,.08)}
+.match-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border);border-radius:14px;margin-top:10px}
+.avatar{width:44px;height:44px;border-radius:99px;display:grid;place-items:center;font-weight:800;color:#fff;flex-shrink:0}
+.score{margin-left:auto;text-align:right}
+.score b{font-size:18px;color:var(--blue)}
+.progress{height:6px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:4px;width:90px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#20764E,#245FC5);border-radius:99px}
+/* Sections */
+.section{max-width:1280px;margin:0 auto;padding:28px 20px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.section-head h2{font-size:28px;letter-spacing:-.02em}
+.section-head p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;transition:.15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(15,27,46,.08);border-color:#BFDBFE}
+.card h3{font-size:17px;margin:8px 0 4px}
+.meta{color:var(--muted);font-size:13px;display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tag{font-size:12px;padding:4px 8px;border-radius:99px;background:var(--blue-light);color:var(--blue);font-weight:700}
+.tag.urgent{background:#FEF2F2;color:var(--red)}
+.tag.green{background:#F0FDF4;color:var(--green)}
+.salary{font-weight:800;color:var(--green);font-size:16px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px}
+/* App shell */
+.app-shell{display:none;max-width:1280px;margin:0 auto;padding:20px;gap:20px}
+.app-shell.on{display:grid;grid-template-columns:260px 1fr}
+@media(max-width:900px){.app-shell.on{grid-template-columns:1fr}.sidebar{order:2}}
+.sidebar{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;height:fit-content;position:sticky;top:80px}
+.sidebar button{width:100%;text-align:left;padding:11px 12px;border-radius:12px;background:transparent;font-weight:600;color:var(--muted);display:flex;gap:10px;align-items:center;margin-bottom:4px}
+.sidebar button.active{background:var(--blue);color:#fff}
+.sidebar button:hover:not(.active){background:var(--bg);color:var(--text)}
+.main{min-width:0}
+.view{display:none}.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+.kpi b{font-size:26px;display:block}.kpi span{color:var(--muted);font-size:13px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.form-grid{grid-template-columns:1fr}}
+.field label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1.5px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
+.pipeline{display:flex;gap:6px;overflow-x:auto;padding:6px 0 12px}
+.pipe-step{flex:1;min-width:110px;text-align:center;padding:10px 6px;border-radius:12px;background:var(--bg);border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--muted)}
+.pipe-step.done{background:#F0FDF4;color:var(--green);border-color:#BBF7D0}
+.pipe-step.now{background:var(--blue);color:#fff;border-color:var(--blue)}
+/* Modal */
+.modal-back{position:fixed;inset:0;background:rgba(15,27,46,.55);backdrop-filter:blur(4px);z-index:100;display:none;place-items:center;padding:16px}
+.modal-back.on{display:grid}
+.modal{background:var(--card);border-radius:24px;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:24px}
+.modal h2{font-size:22px;margin-bottom:6px}
+.modal .sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+.close-x{float:right;width:34px;height:34px;border-radius:99px;background:var(--bg);border:1px solid var(--border)}
+/* Chat */
+.chat-box{height:380px;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--card)}
+.chat-msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:78%;padding:10px 13px;border-radius:16px;font-size:14px}
+.msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.msg.them{align-self:flex-start;background:var(--bg);border:1px solid var(--border);border-bottom-left-radius:4px}
+.chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid var(--border)}
+.chat-input input{flex:1;padding:11px 12px;border:1.5px solid var(--border);border-radius:99px;background:var(--card);color:var(--text);outline:none}
+/* Toast */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:99px;font-weight:600;font-size:14px;z-index:200;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* Map */
+.map-wrap{background:linear-gradient(180deg,#E0F2FE,#EFF6FF);border:1px solid var(--border);border-radius:20px;min-height:340px;position:relative;overflow:hidden}
+[data-theme="dark"] .map-wrap{background:linear-gradient(180deg,#0F2A4A,#132E4D)}
+.pin{position:absolute;transform:translate(-50%,-100%);cursor:pointer;text-align:center}
+.pin-dot{width:34px;height:34px;border-radius:99px 99px 99px 4px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:16px;transform:rotate(-45deg);margin:0 auto;box-shadow:0 6px 16px rgba(11,95,255,.4)}
+.pin-dot span{transform:rotate(45deg)}
+.pin.urgent .pin-dot{background:var(--red)}
+.pin-label{background:var(--card);border:1px solid var(--border);padding:3px 8px;border-radius:99px;font-size:11px;font-weight:700;margin-top:4px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+/* AI */
+.ai-panel{background:linear-gradient(135deg,#205E45,#245FC5);color:#fff;border-radius:20px;padding:20px}
+.ai-panel p{opacity:.9;font-size:14px}
+.ai-panel textarea{width:100%;border:none;border-radius:14px;padding:12px;margin-top:12px;min-height:80px;outline:none;color:#0F1B2E}
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table th{text-align:left;padding:10px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border)}
+.table td{padding:11px 10px;border-bottom:1px solid var(--border)}
+.pill{padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.pill.green{background:#F0FDF4;color:var(--green)}.pill.amber{background:#FFFBEB;color:#B45309}.pill.blue{background:var(--blue-light);color:var(--blue)}.pill.red{background:#FEF2F2;color:var(--red)}
+.footer{background:var(--navy);color:#CBD5E1;margin-top:40px}
+[data-theme="dark"] .footer{background:#0A0F1E}
+.footer-inner{max-width:1280px;margin:0 auto;padding:36px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.footer b{color:#fff;display:block;margin-bottom:10px}
+.footer a{display:block;padding:3px 0;font-size:14px;opacity:.85}
+.lang-bar{display:flex;gap:6px;flex-wrap:wrap}
+.lang-bar button{padding:6px 10px;border-radius:99px;border:1px solid var(--border);background:var(--card);font-size:12px;font-weight:700;color:var(--muted)}
+.lang-bar button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.empty{text-align:center;padding:36px 16px;color:var(--muted)}
+.otp-row{display:flex;gap:8px}.otp-row input{width:52px;height:52px;text-align:center;font-size:20px;font-weight:800;border:1.5px solid var(--border);border-radius:12px;background:var(--card);color:var(--text)}
+/* SETUVA: grey foundation, green actions, orange accents, blue intelligence. */
+.topbar{border-top:4px solid #20764E}
+.logo{letter-spacing:.035em;font-size:19px;white-space:nowrap}
+.logo-mark{font-size:13px;letter-spacing:-.04em;box-shadow:inset 0 -3px 0 #D96820}
+.logo span em{color:var(--green)}
+.btn-primary,.chip.active,.sidebar button.active,.lang-bar button.active{background:#20764E;color:#fff;border-color:#20764E}
+.btn-primary:hover{background:#185B3C}
+.btn-green{background:#20764E;color:#fff}
+.nav-links button.active{background:color-mix(in srgb,var(--green) 10%,var(--card));color:var(--green)}
+.hero{position:relative}
+.hero h1{margin-top:18px}
+.hero-card{border-top:4px solid #245FC5;box-shadow:0 20px 55px rgba(41,47,53,.07)}
+.hero .stat:nth-child(1) b{color:var(--green)}
+.hero .stat:nth-child(2) b{color:var(--orange)}
+.hero .stat:nth-child(3) b{color:var(--blue)}
+.search-box{box-shadow:0 8px 30px rgba(41,47,53,.07)}
+.chip:last-child{color:var(--orange);border-color:color-mix(in srgb,var(--orange) 40%,var(--border))}
+.chip:last-child.active{background:#A6440E;color:#fff}
+.card:hover{border-color:var(--green);box-shadow:0 12px 30px rgba(41,47,53,.08)}
+.tag.urgent{background:#FFF0E5;color:#A6440E}
+.tag.green,.pill.green,.pipe-step.done{background:#EAF5EE;color:#20613F}
+.pill.amber{background:#FFF0E5;color:#A6440E}
+.kpi{border-top:3px solid #245FC5}
+.kpi:nth-child(3n+1){border-top-color:#20764E}
+.kpi:nth-child(3n+2){border-top-color:#D96820}
+.ai-panel{border-top:4px solid #D96820}
+.footer{background:#292F35;border-top:4px solid #D96820}
+.footer .logo span em{color:#8FD4AE}
+[data-theme="dark"] .footer{background:#151A1D}
+[data-theme="dark"] .tag.green,[data-theme="dark"] .pill.green,[data-theme="dark"] .pipe-step.done{background:#203E30;color:#99E0B9}
+[data-theme="dark"] .tag.urgent,[data-theme="dark"] .pill.amber{background:#4C3226;color:#FFBA8F}
+button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* SETUVA simple layout: flat surfaces, readable type and stable controls. */
+:root{--bg:#F3F4F3;--card:#FFFFFF;--text:#24312B;--muted:#536159;--border:#CBD4CE;--radius:10px}
+body{font-size:17px;line-height:1.65}
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.topbar{position:relative;backdrop-filter:none;border-top:5px solid #20764E}
+.topbar-inner,.section,.hero,.footer-inner{max-width:1160px}
+.topbar-inner{padding:16px 24px;flex-wrap:wrap;gap:12px}
+.logo{font-size:24px;letter-spacing:.04em}
+.logo-mark{border-radius:6px;background:#20764E;box-shadow:none;width:44px;height:44px;font-size:21px}
+.nav-links{display:none}
+.btn,.btn-sm,.chip,.sidebar button,.lang-bar button{min-height:48px;padding:11px 18px;font-size:16px;border-radius:7px;justify-content:center;line-height:1.4}
+.icon-btn{width:48px;height:48px;border-radius:7px;font-size:19px}
+.btn-outline{border-color:#899A8F}
+.btn:disabled{opacity:.55;cursor:wait}
+.hero{grid-template-columns:1fr;padding:28px 24px 20px;gap:0}
+.hero>div:first-child>div:first-child{display:none!important}
+.hero h1{font-size:clamp(30px,4vw,44px);line-height:1.2;letter-spacing:-.025em;max-width:800px;margin-top:0}
+.hero h1 span{background:none;color:var(--green);-webkit-text-fill-color:var(--green)}
+.hero p{font-size:18px;max-width:820px;margin:12px 0 20px}
+.hero-card,.hero .stats{display:none}
+.search-box{border-radius:9px;box-shadow:none;padding:8px;flex-wrap:wrap;align-items:center}
+.search-box input{min-width:200px;min-height:48px;font-size:17px}
+.search-box select{min-height:48px;font-size:16px;max-width:100%}
+.search-box>span{display:none}
+.search-box .btn{white-space:nowrap}
+.chips{gap:10px;margin-top:18px}
+.chip{background:var(--card);color:var(--text);font-weight:600}
+.chip.active{outline:2px solid #20764E;outline-offset:2px}
+.hero-actions{display:none!important}
+.simple-start{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+.simple-start button{min-height:102px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:18px 22px;border-radius:9px;gap:4px;border:2px solid #20764E;background:#20764E;color:white}
+.simple-start button+button{background:var(--card);color:var(--text);border-color:#245FC5}
+.simple-start b{font-size:23px;line-height:1.3}
+.simple-start span{font-size:16px;font-weight:400}
+.section{padding:22px 24px}
+.section-head{align-items:center}
+.section-head h2,.section h2{font-size:25px;line-height:1.35}
+.card,.hero-card,.kpi,.sidebar,.ai-panel{box-shadow:none!important;border-radius:9px}
+.card{padding:22px}
+.card:hover{transform:none;border-color:var(--border)}
+.card h3{font-size:20px;line-height:1.4}
+.meta{font-size:15px}
+.salary{font-size:18px;line-height:1.5}
+.tag,.pill{font-size:13px;border-radius:5px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card-foot{flex-wrap:wrap}
+.ai-panel{background:#245442;border-top:3px solid #D96820}
+.progress i,.avatar{background-image:none!important}
+.footer{background:#29342E;margin-top:28px}
+.field label{font-size:16px;color:var(--text)}
+input,select,textarea,.field input,.field select,.field textarea{font-size:17px;min-height:48px;border-radius:7px}
+input[type="checkbox"],input[type="range"]{min-height:24px}
+.table{font-size:16px}.table th{font-size:13px;white-space:normal}
+.table td{vertical-align:top;min-width:130px}
+summary{min-height:48px;padding:10px 0;font-weight:700;cursor:pointer}
+.sidebar{position:static}.sidebar button{justify-content:flex-start}
+.view{animation:none}.modal{border-radius:10px}
+.skip-link{position:absolute;top:-100px;left:16px;z-index:200;background:#fff;color:#174D33;padding:12px 18px;font-weight:700}
+.skip-link:focus{top:8px}
+.reading-controls{display:flex;gap:6px;align-items:center}
+.reading-controls button{min-width:44px;min-height:44px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;font-size:18px;font-weight:700}
+body.large-text{font-size:20px}body.large-text .btn,body.large-text .chip,body.large-text p,body.large-text input,body.large-text select,body.large-text .meta{font-size:19px!important}
+.simple-notice{max-width:1112px;margin:12px auto 0;padding:12px 16px;border-left:4px solid #D96820;background:var(--card);font-size:15px;color:var(--muted)}
+:focus-visible{outline:3px solid #B34F13!important;outline-offset:4px!important}
+[data-theme="dark"]{--bg:#191E21;--card:#242B2E;--text:#EDF1EF;--muted:#B7C5BD;--border:#56645C}
+[data-theme="dark"] .hero h1 span{color:#8BD4AB;-webkit-text-fill-color:#8BD4AB}
+@media(max-width:760px){
+ .topbar-inner{padding:12px 16px}.topbar-inner>div:last-child{width:100%;flex-wrap:wrap}
+ #langSel{flex:1}.hero,.section{padding:20px 16px}.hero{padding-top:24px}
+ .simple-start,.grid{grid-template-columns:1fr}.simple-start{gap:10px}
+ .simple-start button{min-height:88px;padding:16px 18px}
+ .search-box{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .search-box input{grid-column:1/-1;width:100%;min-width:0}
+ .search-box select{grid-column:1/-1;width:100%;border-bottom:1px solid var(--border)}
+ .search-box .btn{width:100%;padding:12px 8px}
+ .chips{display:grid;grid-template-columns:1fr 1fr}.chip{padding:10px 8px;white-space:normal}
+ .card{padding:17px}.card-foot>.btn{width:100%}
+ .app-shell{padding:16px}.sidebar{order:0}.main{order:1}
+ #employers>.ai-panel{grid-template-columns:1fr!important}
+ .footer-inner{grid-template-columns:1fr 1fr;padding:24px 16px}
+ .simple-notice{margin:12px 16px 0}.lang-bar button{flex:1 0 90px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+
+.work-sections{display:flex;flex-direction:column;gap:28px}
+.work-category{border:1px solid var(--border);border-radius:10px;background:var(--card);padding:20px;border-top:4px solid #20764E;scroll-margin-top:20px}
+.work-category:nth-child(3n+2){border-top-color:#245FC5}.work-category:nth-child(3n){border-top-color:#D96820}
+.work-category-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:18px}
+.work-category-heading h3{font-size:24px;line-height:1.4;margin:0 0 5px}.work-category-heading p{font-size:16px;color:var(--muted);margin:0}
+.work-count{white-space:nowrap;font-size:14px;padding:5px 10px;background:var(--bg);border-radius:6px}
+.empty-work{padding:12px;color:var(--muted)}
+@media(max-width:760px){.work-category{padding:14px}.work-category-heading{gap:8px}.work-category-heading h3{font-size:21px}.work-count{font-size:12px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#jobsSec">Skip to available work</a>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="#" onclick="goLanding();return false"><span class="logo-mark">S</span><span>SETUVA</span></a>
+    <nav class="nav-links" id="topNav">
+      <button class="active" onclick="showLandingSection('jobs')">Find Jobs</button>
+      <button onclick="showLandingSection('how')">How it Works</button>
+      <button onclick="showLandingSection('employers')">For Employers</button>
+      <button onclick="showLandingSection('mapsec')">Job Map</button>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <select aria-label="Choose your language" id="langSel" onchange="setLang(this.value)" style="padding:8px 10px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:13px">
+        <option value="en">EN English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option><option value="mr">मराठी</option>
+      </select>
+      <div class="reading-controls"><button type="button" onclick="setReadingSize(false)" aria-label="Use standard text size">A</button><button type="button" onclick="setReadingSize(true)" aria-label="Use larger text size">A+</button></div>
+      <button class="icon-btn" onclick="toggleTheme()" title="Dark / Light" aria-label="Switch light or dark appearance">◐</button>
+      <button class="icon-btn" id="notifBtn" onclick="openNotifications()" style="display:none">🔔<span class="badge-dot" id="notifDot"></span></button>
+      <div id="authArea" style="display:flex;gap:8px;align-items:center">
+        <button class="btn btn-outline btn-sm" onclick="openAuth('login')">Login</button>
+        <button class="btn btn-primary btn-sm" onclick="openAuth('register')">Get Started →</button>
+      </div>
+      <div id="userArea" style="display:none;align-items:center;gap:10px">
+        <div style="text-align:right;line-height:1.2"><b id="userNameTop" style="font-size:14px"></b><div id="userRoleTop" style="font-size:12px;color:var(--muted)"></div></div>
+        <div class="avatar" id="userAvatarTop" style="background:linear-gradient(135deg,#20764E,#245FC5);width:38px;height:38px;font-size:14px">R</div>
+        <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- LANDING -->
+<div id="landing">
+  <div class="simple-notice">Demo website · Job listings and distances are examples. Worker registration is free. SMS login needs a configured provider.</div>
+  <section class="hero">
+    <div>
+      <div style="display:inline-flex;gap:8px;align-items:center;background:var(--blue-light);color:var(--blue);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:700">● AI-Powered • Hyperlocal • Multilingual <span style="background:var(--blue);color:#fff;padding:2px 8px;border-radius:99px;font-size:11px">NEW</span></div>
+      <h1 data-i18n="heroTitle">Farm work to everyday help.<br><span>Find your next opportunity.</span></h1>
+      <p data-i18n="heroSub">SETUVA connects farmers, households and businesses with workers for farming, cleaning, gardening, loading, packing and everyday tasks. See our source-linked, category-specific worker pay guide. Final pay depends on the task, hours and agreed terms. Free for workers.</p>
+      <div class="simple-start" aria-label="Choose what you need">
+        <button type="button" onclick="document.getElementById('heroSearch').focus();document.getElementById('heroSearch').scrollIntoView({block:'center'});"><b data-i18n="simpleFind">Find Work</b><span data-i18n="simpleFindHint">Choose a work type and see jobs.</span></button>
+        <button type="button" onclick="startJobPost()"><b data-i18n="simpleHire">Hire a Worker</b><span data-i18n="simpleHireHint">Tell us what help you need.</span></button>
+      </div>
+      <label for="heroSearch" style="display:block;font-weight:700;margin-bottom:8px" data-i18n="simpleSearchLabel">What work are you looking for?</label>
+      <div class="search-box">
+        <span style="padding:10px 0 10px 12px">🔍</span>
+        <input id="heroSearch" placeholder="Example: farming, cleaning, packing" onkeyup="if(event.key==='Enter')doSearch()">
+        <select id="heroCity" aria-label="Choose your city"><option value="">All India</option><option>Guntur</option><option>Vijayawada</option><option>Hyderabad</option><option>Bengaluru</option><option>Chennai</option></select>
+        <button class="btn btn-primary" onclick="doSearch()" data-i18n="searchBtn">Search Jobs</button>
+        <button class="btn btn-outline" onclick="voiceSearch()" title="Voice search" aria-label="Search by speaking">🎤 Speak</button>
+      </div>
+      <div class="chips" id="quickChips">
+        <button class="chip" onclick="filterCat('Agriculture',this)">🌾 <span data-i18n="farmCategory">Farming</span></button>
+        <button class="chip active" onclick="filterCat('',this)">All Work</button>
+        <button class="chip" onclick="filterCat('Cleaning',this)">🧹 Cleaning</button>
+        <button class="chip" onclick="filterCat('Gardening',this)">🌱 Gardening</button>
+        <button class="chip" onclick="filterCat('Loading',this)">📦 Loading</button>
+        <button class="chip" onclick="filterCat('Packing',this)">🛍️ Packing</button>
+        <button class="chip" onclick="filterCat('Construction',this)">🏗️ Construction</button>
+        <button class="chip" onclick="filterCat('Electrician',this)">⚡ Electrician</button>
+        <button class="chip" onclick="filterCat('Plumber',this)">🔧 Plumber</button>
+        <button class="chip" onclick="filterCat('Delivery',this)">🛵 Delivery</button>
+        <button class="chip" onclick="filterUrgent(this)">🚨 Urgent Hiring</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>2,40,000+</b><span>Workers</span></div>
+        <div class="stat"><b>18,500+</b><span>Employers</span></div>
+        <div class="stat"><b>4.8★</b><span>Trust Rating</span></div>
+        <div class="stat"><b>Free</b><span>Worker Fees</span></div>
+      </div>
+      <div class="hero-actions" style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="openAuth('register','worker')">I'm Looking for Work →</button>
+        <button class="btn btn-outline" onclick="openAuth('register','employer')">I'm Hiring Workers</button>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b>🤖 AI Match Preview</b><span class="pill amber">Demo</span></div>
+      <p style="color:var(--muted);font-size:13px;margin-top:4px">Based on your profile — skills, distance & salary</p>
+      <div id="heroMatches"></div>
+      <div style="margin-top:14px;background:var(--blue-light);border-radius:14px;padding:12px;font-size:13px">
+        <b>✨ AI Assistant:</b> <span id="heroAiTip">"I found 3 urgent jobs within 5 km of Guntur matching your Electrician skills. Highest match: 94% at Sri Sai Constructions."</span>
+        <div style="margin-top:8px"><button class="btn btn-primary btn-sm" onclick="openAi()">Ask AI Assistant →</button></div>
+      </div>
+    </div>
+  </section>
+
+<section class="section" aria-labelledby="farmHeading" style="padding-top:12px;padding-bottom:12px"><div class="card" style="border-left:4px solid var(--green)"><h2 id="farmHeading">🌾 <span data-i18n="farmHeading">Farmer requirements</span></h2><p data-i18n="farmTasks" style="color:var(--muted);margin:8px 0">Sowing, harvesting, weeding, irrigation, crop sorting and other farm work.</p><b data-i18n="farmLanguage">Choose your language</b><div class="lang-bar" style="margin:10px 0"><button type="button" data-farm-lang="en" lang="en" onclick="setLang('en')">English</button><button type="button" data-farm-lang="hi" lang="hi" onclick="setLang('hi')">हिन्दी</button><button type="button" data-farm-lang="te" lang="te" onclick="setLang('te')">తెలుగు</button><button type="button" data-farm-lang="kn" lang="kn" onclick="setLang('kn')">ಕನ್ನಡ</button><button type="button" data-farm-lang="ta" lang="ta" onclick="setLang('ta')">தமிழ்</button><button type="button" data-farm-lang="mr" lang="mr" onclick="setLang('mr')">मराठी</button></div><p data-i18n="farmPay" style="font-size:13px;color:var(--muted)">Approx. 530–690 INR per day. Agree final pay and hours before starting.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-primary" onclick="filterCat('Agriculture',Array.from(document.querySelectorAll('#quickChips .chip')).find(b=>b.getAttribute('onclick')?.includes(&quot;'Agriculture'&quot;)))" data-i18n="farmFind">Find farm work</button><button class="btn btn-outline" onclick="startJobPost('Agriculture')" data-i18n="farmHire">Hire farm workers</button></div></div></section>
+
+  <section class="section" id="jobsSec" tabindex="-1">
+    <div class="section-head">
+      <div><h2 data-i18n="featured">Featured Jobs Near You</h2><p id="jobCountText">Verified employers • Transparent salary • No recruitment fees for workers</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select aria-label="Sort jobs" id="sortSel" onchange="renderJobs()" style="padding:9px 12px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:600"><option value="match">Best Match</option><option value="salary">Highest Salary</option><option value="distance">Nearest</option><option value="urgent">Urgent First</option></select>
+        <select aria-label="Filter work schedule" id="typeSel" onchange="renderJobs()" style="padding:9px 12px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:600"><option value="">All Types</option><option>Daily Wage</option><option>Full-time</option><option>Part-time</option><option>Contract</option></select>
+      </div>
+    </div>
+    <div class="work-sections" id="jobsGrid"></div>
+    <div id="jobsEmpty" class="empty" style="display:none">No jobs match your filters. <button class="btn btn-primary btn-sm" onclick="resetFilters()">Clear filters</button></div>
+  </section>
+
+<section class="section" id="payGuide" aria-labelledby="payGuideTitle"><div class="card"><h2 id="payGuideTitle">Real-world worker pay guide</h2><p style="color:var(--muted);margin:10px 0">Andhra Pradesh rural benchmarks; one Guntur packing advertisement. Researched 28 Nov 2026. Historical reference data, not a live wage feed or verified offers.</p><details><summary>View pay by work type and sources</summary><div style="overflow-x:auto"><table class="table"><thead><tr><th>Work</th><th>Approximate worker pay</th><th>Reference period & scope</th><th>Source</th></tr></thead><tbody id="payGuideRows"></tbody></table></div></details><details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">How these estimates are calculated</summary><p style="margin:10px 0">Daily planning bands are calculated at ±10% around selected published occupation averages, rounded outward to 10 INR. Farming combines general agricultural labour (599.44) and harvesting (623.74); other occupations use the linked category average. These bands are our planning estimates, not ranges measured by the source.</p><p>The Labour Bureau publishes separate men/women series. These references use the higher available reported series for the selected occupations; SETUVA does not change pay or matching by gender. Historical wage inequalities are not pay recommendations. Gardening and general help use related-occupation proxies. Rural Andhra Pradesh data is not a Guntur city survey.</p><p style="margin-top:10px">Packing: the Guntur advertisement states 14,500–16,500 INR/month. The daily equivalent assumes 26 working days and is rounded outward; no entitlement to leave, benefits or overtime is inferred. The listing is from 2025 and may no longer be available. Skilled work, tools, materials, transport, hours and season can change actual pay.</p></details><p style="padding:12px;background:var(--bg);border-radius:12px;margin-top:12px"><b>Worker pay, not a platform fee.</b> These are not statutory minimum wages, guaranteed earnings or service charges. Check the latest applicable wage notification, hours and employment category before posting; the legally required wage must be met even if above this guide. Agree final pay, overtime, safety and benefits directly. Worker job search remains free.</p></div></section>
+
+  <section class="section" id="how" style="padding-top:8px">
+    <div class="section-head"><div><h2>How SETUVA Works</h2><p>From job posted to joined — transparent at every step</p></div></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+      <div class="card"><div style="font-size:28px">📋</div><h3>1. Post or Apply</h3><p style="color:var(--muted);font-size:14px">Employers post requirements in simple language. Workers apply in 2 minutes — even without a resume.</p></div>
+      <div class="card"><div style="font-size:28px">🤖</div><h3>2. AI Matches</h3><p style="color:var(--muted);font-size:14px">Our AI scores compatibility by skills, experience, distance, salary & availability — with clear reasons.</p></div>
+      <div class="card"><div style="font-size:28px">💬</div><h3>3. Chat & Interview</h3><p style="color:var(--muted);font-size:14px">Message directly, schedule interviews, share documents — all inside the platform.</p></div>
+      <div class="card"><div style="font-size:28px">✅</div><h3>4. Track Your Work</h3><p style="color:var(--muted);font-size:14px">Track pipeline, attendance, wages and reviews. Rehire trusted workers in one tap.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="employers">
+    <div class="ai-panel" style="display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center">
+      <div>
+        <h2 style="font-size:26px">For Employers: Hire in Hours, Not Weeks</h2>
+        <p style="margin-top:8px">Describe your need in plain words — AI creates a structured job listing, finds nearby available workers, and recommends the best candidates with interview questions ready.</p>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><span class="tag" style="background:rgba(255,255,255,.2);color:#fff">✓ Verified Businesses</span><span class="tag" style="background:rgba(255,255,255,.2);color:#fff">✓ Urgent Hiring Alerts</span><span class="tag" style="background:rgba(255,255,255,.2);color:#fff">✓ Attendance & Wages</span></div>
+      </div>
+      <div style="background:#fff;border-radius:16px;padding:16px;color:#0F1B2E">
+        <b>Try AI Job Generator</b>
+        <textarea id="aiJobInput" placeholder="e.g. Need 5 electricians for a building site in Guntur, proposed 750 INR/day, 6 months, food provided..."></textarea>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="generateJobFromAI()">✨ Generate Job Listing</button>
+        <div id="aiJobOutput" style="font-size:13px;margin-top:10px;color:#475569"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mapsec">
+    <div class="section-head"><div><h2>Example job locations</h2><p>Demo map, not live locations. Your home location is not shown.</p></div>
+    <div style="display:flex;gap:8px;align-items:center"><span style="font-size:13px;font-weight:700;color:var(--muted)">Radius:</span><input type="range" min="5" max="100" value="25" id="radiusRange" oninput="updateRadius(this.value)"><b id="radiusVal">25 km</b></div></div>
+    <div class="map-wrap" id="mapWrap" aria-label="Illustrative map of demo job locations">
+      <div style="position:absolute;top:12px;left:12px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:13px;z-index:2"><b>📍 Guntur, AP</b><div style="color:var(--muted)">Showing jobs within <span id="mapRadiusText">25 km</span></div></div>
+      <div id="mapPins"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><div class="logo" style="color:#fff"><span class="logo-mark">S</span><span>SETUVA</span></div><p style="font-size:14px;margin-top:10px;opacity:.8">India's AI-powered recruitment marketplace for organized & unorganized sectors. Accessible, affordable, transparent.</p><div class="lang-bar" style="margin-top:12px"><button class="active">EN</button><button>हिन्दी</button><button>తెలుగు</button><button>ಕನ್ನಡ</button><button>தமிழ்</button><button>मराठी</button></div></div>
+      <div><b>For Workers</b><a href="#" onclick="openAuth('register','worker');return false">Register Free</a><a href="#jobsSec">Browse Jobs</a><a href="#" onclick="openAi();return false">AI Assistant</a><a href="#">Voice Search</a></div>
+      <div><b>For Employers</b><a href="#" onclick="startJobPost();return false">Post a Job</a><a href="#">Urgent Hiring</a><a href="#">Pricing</a><a href="#">Enterprise</a></div>
+      <div><b>Trust & Safety</b><a href="#">Verification</a><a href="#">Report a Job</a><a href="#">Privacy</a><a href="#">Labour Compliance</a></div>
+    </div>
+    <div style="text-align:center;padding:14px;font-size:13px;opacity:.7;border-top:1px solid rgba(255,255,255,.1)">© 2026 SETUVA • Made in India • Demo MVP — Connect Supabase & Maps for production</div>
+  </footer>
+</div>
+
+<!-- APP SHELL -->
+<div class="app-shell" id="appShell">
+  <aside class="sidebar">
+    <div style="display:flex;gap:10px;align-items:center;padding:6px 6px 14px;border-bottom:1px solid var(--border);margin-bottom:12px">
+      <div class="avatar" id="sideAvatar" style="background:linear-gradient(135deg,#20764E,#245FC5)">R</div>
+      <div><b id="sideName" style="font-size:14px"></b><div id="sideRole" style="font-size:12px;color:var(--muted)"></div></div>
+    </div>
+    <div id="sideMenu"></div>
+    <div style="margin-top:16px;background:var(--blue-light);border-radius:14px;padding:12px">
+      <b style="font-size:13px">🤖 AI Assistant</b><p style="font-size:12px;color:var(--muted);margin:4px 0 8px">Get job suggestions & interview help</p>
+      <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center" onclick="openAi()">Open Assistant</button>
+    </div>
+    <button onclick="logout()" style="margin-top:10px;color:var(--red)">🚪 Logout</button>
+  </aside>
+  <main class="main">
+    <!-- DASHBOARD -->
+    <section class="view on" id="view-dashboard">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px"><div><h2 id="dashTitle" style="font-size:24px">Welcome back 👋</h2><p id="dashSub" style="color:var(--muted);font-size:14px"></p></div><button class="btn btn-primary" id="dashCta" onclick="switchView('postjob')">+ Post New Job</button></div>
+      <div class="kpis" id="kpiRow"></div>
+      <div id="dashContent"></div>
+    </section>
+
+    <!-- JOBS -->
+    <section class="view" id="view-jobs">
+      <h2 style="font-size:24px;margin-bottom:4px">Discover Jobs</h2><p style="color:var(--muted);margin-bottom:14px">AI-ranked by your profile compatibility</p>
+      <div class="search-box" style="margin-bottom:14px"><span style="padding:10px 0 10px 12px">🔍</span><input id="appSearch" placeholder="Search title, skill, company..." oninput="renderAppJobs()"><button class="btn btn-primary" onclick="renderAppJobs()">Search</button></div>
+      <div class="work-sections" id="appJobsGrid"></div>
+    </section>
+
+    <!-- CANDIDATES -->
+    <section class="view" id="view-candidates">
+      <h2 style="font-size:24px;margin-bottom:4px">Candidate Discovery</h2><p style="color:var(--muted);margin-bottom:14px">AI-recommended workers for your requirements</p>
+      <div id="candidatesList"></div>
+    </section>
+
+    <!-- POST JOB -->
+    <section class="view" id="view-postjob">
+      <h2 style="font-size:24px;margin-bottom:4px">Post a Job</h2><p style="color:var(--muted);margin-bottom:14px">Enter the work, pay and city. Required fields are marked *. Demo posts are saved only in this browser; no SMS or push notifications are sent.</p>
+      <div id="postResult" class="card" hidden tabindex="-1" role="status" aria-live="polite" style="margin-bottom:16px;border-left:4px solid var(--green)"></div>
+      <div class="ai-panel" style="margin-bottom:16px"><b>✨ AI: Describe your need</b><textarea id="postAiText" placeholder="Need 3 plumbers for house renovation in Vijayawada, proposed 750 INR/day, 15 days, must have own tools..."></textarea><button class="btn" style="background:#fff;color:var(--blue);margin-top:8px" onclick="aiFillForm()">Generate Structured Listing</button><div id="postAiOut" style="font-size:13px;margin-top:8px;opacity:.95"></div></div>
+      <div class="card" id="jobPostFields">
+        <p id="postError" role="alert" style="color:var(--red);font-weight:700;margin-bottom:12px"></p>
+        <div class="form-grid">
+          <div class="field"><label for="f_title">Job Title *</label><input id="f_title" placeholder="e.g. Electrician"></div>
+          <div class="field"><label for="f_cat">Category</label><select id="f_cat"><option value="Agriculture" data-i18n="farmCategory">Farming</option><option>Cleaning</option><option>Gardening</option><option>Loading</option><option>Packing</option><option>Construction</option><option>Electrician</option><option>Plumber</option><option>Delivery</option><option>Technician</option><option>Other</option></select></div>
+          <div class="field"><label for="f_vac">Workers Required *</label><input id="f_vac" type="number" value="2" min="1"></div>
+          <div class="field"><label for="f_salary">Expected Pay (INR) *</label><input id="f_salary" type="number" placeholder="600"></div>
+          <div class="field"><label for="f_saltype">Salary Type</label><select id="f_saltype"><option>per day</option><option>per month</option><option>per hour</option><option>per task</option><option>per lesson</option><option>per delivery</option></select></div>
+          <div class="field"><label for="f_city">Location / City *</label><input id="f_city" placeholder="Guntur"></div>
+          <div class="field"><label for="f_type">Employment Type</label><select id="f_type"><option>Daily Wage</option><option>Full-time</option><option>Part-time</option><option>Contract</option></select></div>
+          <div class="field"><label for="f_exp">Experience Required</label><select id="f_exp"><option>Fresher OK</option><option>1+ years</option><option>2+ years</option><option>3+ years</option></select></div>
+          <div class="field"><label for="f_join">Joining Date</label><input id="f_join" type="date"></div>
+          <div class="field"><label for="f_urg">Urgency</label><select id="f_urg"><option value="normal">Normal</option><option value="urgent">🚨 Urgent / Emergency</option></select></div>
+          <div class="field" style="grid-column:1/-1"><label for="f_skills">Required Skills (comma separated)</label><input id="f_skills" placeholder="Wiring, Fault finding, Tools"></div>
+          <div class="field" style="grid-column:1/-1"><label for="f_desc">Responsibilities</label><textarea id="f_desc" rows="3" placeholder="Describe work..."></textarea></div>
+          <div class="field"><label for="f_hours">Working Hours</label><input id="f_hours" placeholder="9 AM - 6 PM"></div>
+          <div class="field"><label for="f_benefits">Benefits</label><input id="f_benefits" placeholder="Food, Transport, Accommodation"></div>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px"><input type="checkbox" id="f_featured"> Make this a Featured Listing (Premium)</label>
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn btn-primary" id="publishJobBtn" onclick="publishJob()">Publish Job →</button><button class="btn btn-outline" onclick="saveDraft()">Save as Draft</button></div>
+      </div>
+    </section>
+
+    <!-- TRACKER -->
+    <section class="view" id="view-tracker">
+      <h2 style="font-size:24px;margin-bottom:4px">Application Tracker</h2><p style="color:var(--muted);margin-bottom:14px">Transparent pipeline — Job Posted → Completed</p>
+      <div id="trackerList"></div>
+    </section>
+
+    <!-- MESSAGES -->
+    <section class="view" id="view-messages">
+      <h2 style="font-size:24px;margin-bottom:14px">Messages</h2>
+      <div style="display:grid;grid-template-columns:280px 1fr;gap:14px" id="msgLayout">
+        <div class="card" style="padding:10px" id="chatList"></div>
+        <div class="chat-box">
+          <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><b id="chatTitle">Select a conversation</b><span class="pill green">● Online</span></div>
+          <div class="chat-msgs" id="chatMsgs"><div class="empty">Select a chat to start messaging</div></div>
+          <div class="chat-input"><input id="chatInput" placeholder="Type a message..." onkeyup="if(event.key==='Enter')sendMsg()"><button class="btn btn-primary btn-sm" onclick="sendMsg()">Send</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANAGEMENT -->
+    <section class="view" id="view-management">
+      <h2 style="font-size:24px;margin-bottom:4px">Worker Management</h2><p style="color:var(--muted);margin-bottom:14px">Attendance, wages & schedules — permission-controlled</p>
+      <div class="kpis"><div class="kpi"><b>12</b><span>Active Workers</span></div><div class="kpi"><b>By category</b><span>Source-linked pay guide below</span></div><div class="kpi"><b>96%</b><span>Attendance</span></div><div class="kpi"><b>4.9★</b><span>Avg. Rating</span></div></div>
+      <div class="card" style="overflow:auto"><table class="table"><thead><tr><th>Worker</th><th>Role</th><th>Today</th><th>Shift</th><th>Wage</th><th>Status</th><th>Action</th></tr></thead><tbody id="mgmtBody"></tbody></table></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="view" id="view-profile">
+      <h2 style="font-size:24px;margin-bottom:14px">Profile & Settings</h2>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <div class="card">
+          <div style="display:flex;gap:14px;align-items:center;margin-bottom:14px"><div class="avatar" id="profAvatar" style="width:64px;height:64px;font-size:22px;background:linear-gradient(135deg,#20764E,#245FC5)">R</div><div><b id="profName" style="font-size:18px"></b><div id="profMeta" style="color:var(--muted);font-size:13px"></div><span class="pill green" style="margin-top:4px;display:inline-block">✓ Verified</span></div></div>
+          <div class="form-grid">
+            <div class="field"><label>Full Name</label><input id="p_name"></div>
+            <div class="field"><label>Phone</label><input id="p_phone"></div>
+            <div class="field"><label>City</label><input id="p_city"></div>
+            <div class="field"><label>Skills</label><input id="p_skills" placeholder="Electrician, Wiring"></div>
+            <div class="field"><label>Expected Wage (INR/day)</label><input id="p_wage" type="number"></div>
+            <div class="field"><label>Availability</label><select id="p_avail"><option>Available Now</option><option>Available This Week</option><option>Busy</option></select></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:14px" onclick="saveProfile()">Save Profile</button>
+          <button class="btn btn-outline" style="margin-top:14px" onclick="toast('Resume generated by AI ✓')">📄 Generate AI Resume</button>
+        </div>
+        <div class="card">
+          <b>Settings</b>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;font-size:14px">
+            <label style="display:flex;justify-content:space-between;align-items:center">Push Notifications <input type="checkbox" checked onchange="toast('Notification preference saved')"></label>
+            <label style="display:flex;justify-content:space-between;align-items:center">Email Updates <input type="checkbox" checked></label>
+            <label style="display:flex;justify-content:space-between;align-items:center">SMS Alerts <input type="checkbox"></label>
+            <label style="display:flex;justify-content:space-between;align-items:center">Dark Mode <input type="checkbox" id="darkChk" onchange="toggleTheme(this.checked)"></label>
+            <div><label style="font-weight:700;color:var(--muted);font-size:13px">Language</label><select id="profLang" onchange="setLang(this.value)" style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);margin-top:6px"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option><option value="mr">मराठी</option></select></div>
+            <button class="btn btn-outline" onclick="toast('Identity verification submitted for review')">🪪 Verify Identity</button>
+            <button class="btn btn-outline" style="color:var(--red)" onclick="toast('Support ticket created. We will contact you soon.')">🚩 Report an Issue</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section class="view" id="view-admin">
+      <h2 style="font-size:24px;margin-bottom:14px">Admin Dashboard</h2>
+      <div class="kpis"><div class="kpi"><b>2,40,512</b><span>Total Users</span></div><div class="kpi"><b>18,540</b><span>Employers</span></div><div class="kpi"><b>45,210</b><span>Active Jobs</span></div><div class="kpi"><b>23</b><span>Open Complaints</span></div></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <div class="card"><b>⚠️ Suspicious Listings to Review</b><div id="adminFlags" style="margin-top:10px"></div></div>
+        <div class="card"><b>📊 Platform Analytics</b><div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;font-size:14px"><div>Applications today: <b>1,240</b> (+18%)</div><div>Hires this week: <b>3,890</b></div><div>Revenue (Subscriptions): <b>INR 4.2L</b></div><div>Fraud blocked: <b>17</b> listings</div><div style="background:var(--bg);border-radius:12px;padding:12px">Top categories: Construction 32% • Delivery 21% • Electrician 14%</div></div></div>
+      </div>
+    </section>
+
+    <!-- AI VIEW -->
+    <section class="view" id="view-ai">
+      <h2 style="font-size:24px;margin-bottom:4px">🤖 AI Recruitment Assistant</h2><p style="color:var(--muted);margin-bottom:14px">Ask anything — jobs, candidates, interview questions, resume help</p>
+      <div class="chat-box" style="height:460px">
+        <div class="chat-msgs" id="aiMsgs">
+          <div class="msg them">Namaste! 🙏 I'm your AI recruitment assistant. I can find matching jobs, explain why a job fits you, generate resumes, or prepare interview questions. What would you like to do?</div>
+        </div>
+        <div style="padding:8px 12px;display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--border)">
+          <button class="chip" onclick="aiQuick('Find jobs matching my skills')">Find matching jobs</button>
+          <button class="chip" onclick="aiQuick('Generate my resume')">Generate resume</button>
+          <button class="chip" onclick="aiQuick('Interview questions for Electrician')">Interview questions</button>
+          <button class="chip" onclick="aiQuick('Urgent jobs near me')">Urgent jobs</button>
+        </div>
+        <div class="chat-input"><input id="aiInput" placeholder="Ask AI..." onkeyup="if(event.key==='Enter')sendAi()"><button class="btn btn-primary btn-sm" onclick="sendAi()">Send</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-back" id="authModal">
+  <div class="modal">
+    <button class="close-x" onclick="closeModal('authModal')">✕</button>
+    <h2 id="authTitle">Welcome to SETUVA</h2><p class="sub" id="authSub">Login or create your account to continue</p>
+    <div style="display:flex;gap:8px;margin-bottom:16px">
+      <button class="btn btn-primary" style="flex:1;justify-content:center" id="tabLogin" onclick="authTab('login')">Login</button>
+      <button class="btn btn-outline" style="flex:1;justify-content:center" id="tabRegister" onclick="authTab('register')">Register</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+      <button class="btn btn-outline" id="roleWorker" onclick="setRole('worker')">👷 I'm a Worker</button>
+      <button class="btn btn-outline" id="roleEmployer" onclick="setRole('employer')">🏢 I'm an Employer</button>
+    </div>
+    <div id="authForm">
+      <div class="field" style="margin-bottom:10px"><label>Full Name (for Register)</label><input id="a_name" placeholder="e.g. Ramesh Kumar"></div>
+      <div class="field" style="margin-bottom:10px"><label>Email</label><input id="a_email" type="email" placeholder="you@example.com"></div>
+      <div class="field" style="margin-bottom:10px"><label>Password</label><input id="a_pass" type="password" placeholder="••••••••"></div>
+      <div class="field" style="margin-bottom:10px"><label for="a_phone">Indian mobile number (+91)</label><input id="a_phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="+91 98765 43210"><small>Enter your own number. An SMS will be requested only when you tap Send OTP.</small></div>
+      <div id="otpBox" style="display:none;margin-bottom:12px">
+        <label style="font-size:13px;font-weight:700;color:var(--muted)">Enter the 6-digit code from your SMS</label>
+        <div class="otp-row" style="margin-top:8px"><input id="a_otp" aria-label="6-digit SMS verification code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" style="width:200px" placeholder="000000"></div>
+      </div>
+      <p id="otpStatus" role="status" aria-live="polite" style="font-size:13px;margin:8px 0;color:var(--muted)">SMS verification requires a configured provider. Email and Google sign-in below remain demo-only.</p>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" id="authBtn" onclick="doAuth()">Continue →</button>
+      <button class="btn btn-outline" style="width:100%;justify-content:center;margin-top:8px" id="sendOtpBtn" onclick="sendOtp()">📱 Send SMS OTP</button>
+      <button class="btn btn-outline" style="width:100%;justify-content:center;margin-top:8px" onclick="googleLogin()"><span style="font-weight:800">G</span> Continue with Google</button>
+      <div style="background:var(--bg);border-radius:12px;padding:12px;margin-top:14px;font-size:13px">
+        <b>Demo Accounts (click to autofill):</b><br>
+        <a href="#" onclick="fillDemo('worker');return false" style="color:var(--blue);font-weight:700">Worker: worker@demo.com / worker123</a><br>
+        <a href="#" onclick="fillDemo('employer');return false" style="color:var(--blue);font-weight:700">Employer: employer@demo.com / employer123</a><br>
+        <a href="#" onclick="fillDemo('admin');return false" style="color:var(--blue);font-weight:700">Admin: admin@demo.com / admin123</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JOB DETAIL MODAL -->
+<div class="modal-back" id="jobModal">
+  <div class="modal" style="max-width:640px">
+    <button class="close-x" onclick="closeModal('jobModal')">✕</button>
+    <div id="jobDetail"></div>
+  </div>
+</div>
+
+<!-- NOTIFICATIONS MODAL -->
+<div class="modal-back" id="notifModal">
+  <div class="modal">
+    <button class="close-x" onclick="closeModal('notifModal')">✕</button>
+    <h2>Notifications</h2><p class="sub">Real-time updates on applications & messages</p>
+    <div id="notifList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============ DATA (Demo DB — replace with Supabase in production) ============
+const DB_KEY='wc_db_v2';
+let db;
+function seed(){
+  db={
+    jobs:[
+      {id:1,title:'Electrician — Building Site',company:'Sri Sai Constructions',cat:'Electrician',type:'Daily Wage',salary:850,salType:'per day',city:'Guntur',dist:2.1,skills:['Wiring','Fault finding','Panel work'],exp:'1+ years',vac:5,filled:2,urgent:true,verified:true,posted:'2h ago',desc:'Install and maintain electrical wiring for residential building. Must bring own tools. Food provided.',benefits:'Food + Transport',hours:'8 AM - 6 PM',featured:true},
+      {id:2,title:'Plumber — House Renovation',company:'Anjaneyulu Interiors',cat:'Plumber',type:'Contract',salary:700,salType:'per day',city:'Vijayawada',dist:4.5,skills:['Pipe fitting','Leak repair','Bathroom fitting'],exp:'Fresher OK',vac:2,filled:0,urgent:false,verified:true,posted:'5h ago',desc:'Plumbing work for 3BHK renovation. 15 days project.',benefits:'Accommodation',hours:'9 AM - 6 PM',featured:false},
+      {id:3,title:'Delivery Rider — Food Delivery',company:'FreshKart Logistics',cat:'Delivery',type:'Full-time',salary:22000,salType:'per month',city:'Guntur',dist:3.0,skills:['Driving','Smartphone','Navigation'],exp:'Fresher OK',vac:10,filled:6,urgent:true,verified:true,posted:'1h ago',desc:'Deliver food orders within 5km radius. Petrol allowance + incentives.',benefits:'Petrol + Insurance',hours:'Flexible shifts',featured:true},
+      {id:4,title:'Construction Helper (Mason)',company:'Vijay Constructions Pvt Ltd',cat:'Construction',type:'Daily Wage',salary:600,salType:'per day',city:'Guntur',dist:5.2,skills:['Masonry','Mixing','Site work'],exp:'Fresher OK',vac:15,filled:8,urgent:false,verified:true,posted:'1d ago',desc:'Assist masons, carry materials, site cleaning.',benefits:'Daily payment',hours:'7 AM - 5 PM',featured:false},
+      {id:6,title:'AC Technician — Urgent',company:'CoolAir Services',cat:'Technician',type:'Daily Wage',salary:950,salType:'per day',city:'Hyderabad',dist:8.0,skills:['AC repair','Gas filling','Installation'],exp:'2+ years',vac:3,filled:1,urgent:true,verified:true,posted:'30m ago',desc:'Service and install split ACs across city. Two-wheeler required.',benefits:'Travel allowance',hours:'9 AM - 7 PM',featured:true},
+      {id:7,title:'Warehouse Packer — Night Shift',company:'Amazon Fulfilment Partner',cat:'Construction',type:'Part-time',salary:500,salType:'per day',city:'Guntur',dist:7.5,skills:['Packing','Scanning'],exp:'Fresher OK',vac:20,filled:12,urgent:false,verified:true,posted:'6h ago',desc:'Pack orders, scan barcodes. Night shift 10 PM - 6 AM.',benefits:'Free meals',hours:'Night shift',featured:false},
+      {id:8,title:'Site Supervisor — Road Project',company:'AP Infra Projects',cat:'Construction',type:'Full-time',salary:35000,salType:'per month',city:'Vijayawada',dist:12,skills:['Supervision','Estimation','Safety'],exp:'3+ years',vac:1,filled:0,urgent:false,verified:true,posted:'2d ago',desc:'Supervise road construction team of 25 workers.',benefits:'Company vehicle',hours:'7 AM - 6 PM',featured:false},
+    ],
+    workers:[
+      {id:1,name:'Ramesh Kumar',role:'Electrician',city:'Guntur',dist:2.1,skills:['Wiring','Fault finding','Panel work'],exp:'4 years',wage:850,avail:'Available Now',rating:4.9,jobs:47,avatar:'RK',color:'#0B5FFF'},
+      {id:2,name:'Suresh Babu',role:'Plumber',city:'Guntur',dist:3.4,skills:['Pipe fitting','Leak repair'],exp:'3 years',wage:700,avail:'Available Now',rating:4.7,jobs:32,avatar:'SB',color:'#7C3AED'},
+      {id:4,name:'Venkatesh Rao',role:'AC Technician',city:'Guntur',dist:4.2,skills:['AC repair','Gas filling'],exp:'5 years',wage:950,avail:'Available Now',rating:5.0,jobs:61,avatar:'VR',color:'#DC2626'},
+      {id:5,name:'Mohan Krishna',role:'Delivery Rider',city:'Guntur',dist:1.8,skills:['Driving','Navigation'],exp:'1 year',wage:22000,avail:'Available Now',rating:4.6,jobs:25,avatar:'MK',color:'#0891B2'},
+      {id:6,name:'Lakshmi Devi',role:'Construction Helper',city:'Guntur',dist:2.8,skills:['Masonry','Site work'],exp:'2 years',wage:600,avail:'Available Now',rating:4.5,jobs:40,avatar:'LD',color:'#D97706'},
+    ],
+    applications:[
+      {id:1,jobId:1,worker:'Ramesh Kumar',status:'Shortlisted',date:'Today, 10:30 AM',match:94},
+      {id:2,jobId:1,worker:'Venkatesh Rao',status:'Under Review',date:'Today, 9:15 AM',match:81},
+      {id:3,jobId:3,worker:'Mohan Krishna',status:'Interview',date:'Yesterday',match:89},
+      {id:4,jobId:4,worker:'Lakshmi Devi',status:'Applied',date:'Yesterday',match:76},
+    ],
+    chats:[
+      {id:1,with:'Sri Sai Constructions',role:'Employer',last:'Can you join tomorrow at 8 AM?',time:'10m',unread:2,msgs:[{me:false,t:'Hi Ramesh, your profile matches our Electrician requirement. Are you available tomorrow?'},{me:true,t:'Yes sir, I can join tomorrow. I have my own tools.'},{me:false,t:'Great! Reporting point is Guntur Bus Stand, 8 AM. Please bring ID proof.'}]},
+      {id:2,with:'FreshKart Logistics',role:'Employer',last:'Interview scheduled for Friday',time:'1h',unread:0,msgs:[{me:false,t:'Hello Mohan, please attend interview on Friday 11 AM at our Guntur hub.'},{me:true,t:'Sure, I will be there. Thank you!'}]},
+      {id:3,with:'Anitha Reddy',role:'Worker',last:'Thanks for shortlisting!',time:'2h',unread:1,msgs:[{me:false,t:'Thanks for shortlisting me for the Billing role!'}]},
+    ],
+    notifications:[
+      {t:'🎉 New application: Ramesh Kumar applied for Electrician role (94% match)',time:'5 min ago',read:false},
+      {t:'🚨 Urgent: FreshKart needs 4 more delivery riders in Guntur',time:'1 hour ago',read:false},
+      {t:'💬 New message from Sri Sai Constructions',time:'2 hours ago',read:false},
+      {t:'✅ Your job "Plumber — House Renovation" was approved',time:'Yesterday',read:true},
+    ]
+  };
+  localStorage.setItem(DB_KEY,JSON.stringify(db));
+}
+function loadDB(){ const s=localStorage.getItem(DB_KEY); if(s){db=JSON.parse(s)} else seed(); }
+function saveDB(){ localStorage.setItem(DB_KEY,JSON.stringify(db)); }
+loadDB();
+const WORK_CATEGORIES = [{"name": "Agriculture", "icon": "🌾", "description": "Sowing, weeding, harvesting and other farm work.", "label": "Farming"}, {"name": "Cleaning", "icon": "🧹", "description": "Home, shop and building cleaning.", "label": "Cleaning"}, {"name": "Gardening", "icon": "🌱", "description": "Plant care, watering and garden maintenance.", "label": "Gardening"}, {"name": "Loading", "icon": "📦", "description": "Loading, unloading and moving goods.", "label": "Loading"}, {"name": "Packing", "icon": "🛍️", "description": "Packing, sorting and preparing goods.", "label": "Packing"}, {"name": "Construction", "icon": "🏗️", "description": "Building-site and construction work.", "label": "Construction"}, {"name": "Electrician", "icon": "⚡", "description": "Electrical installation and repair.", "label": "Electrician"}, {"name": "Plumber", "icon": "🔧", "description": "Pipe fitting, leak repairs and plumbing work.", "label": "Plumber"}, {"name": "Delivery", "icon": "🛵", "description": "Local delivery and transport of goods.", "label": "Delivery"}, {"name": "Technician", "icon": "🧰", "description": "Equipment servicing and technical repairs.", "label": "Technician"}, {"name": "Pet Caretaker", "icon": "🐾", "description": "Pet feeding, walks and daily care.", "label": "Pet Caretaker"}, {"name": "Security Guard", "icon": "🛡️", "description": "Day or night watch and access monitoring.", "label": "Security Guard"}, {"name": "Painter", "icon": "🎨", "description": "Wall preparation, painting and finishing.", "label": "Painter"}, {"name": "Water Service", "icon": "🚰", "description": "Water-tank cleaning, pump checks and water-system maintenance.", "label": "Water Service"}, {"name": "Water Can Supplier", "icon": "💧", "description": "Drinking-water can supply and delivery.", "label": "Water Can Supplier"}, {"name": "Home Teacher", "icon": "📚", "description": "Home tuition and subject-wise learning support.", "label": "Home Teacher"}, {"name": "Carpenter", "icon": "🪚", "description": "Furniture assembly, woodwork and repairs.", "label": "Carpenter"}, {"name": "Other", "icon": "🔎", "description": "Other clearly described work requirements.", "label": "Other"}];
+const everydayWork = [
+  [901,'Farm Workers — Sowing & Harvesting','Agriculture',['Sowing','Harvesting','Weeding'],'Help local farmers with sowing, weeding, harvesting and crop sorting.'],
+  [902,'Cleaning Helper — Homes & Shops','Cleaning',['Cleaning','Sweeping'],'Basic sweeping, mopping and cleaning with supplies provided.'],
+  [903,'Gardening Helper — Plant Care','Gardening',['Watering','Gardening'],'Water plants, remove weeds and help maintain gardens.'],
+  [904,'Loading & Unloading Helper','Loading',['Loading','Material handling'],'Help move goods safely; agree weight limits and safety arrangements before starting.'],
+  [905,'Packing & Sorting Helper','Packing',['Packing','Sorting'],'Sort produce or household goods and prepare packages.'],
+];
+for(const [id,title,cat,skills,desc] of everydayWork){
+  if(!db.jobs.some(j=>j.id===id)) db.jobs.push({id,title,cat,skills,desc,company:'Local Community (Demo)',type:'Daily Wage',salary:600,salType:'per day',city:'Guntur',dist:2.5,exp:'Fresher OK',vac:4,filled:0,urgent:false,verified:false,posted:'Demo listing',benefits:'Confirm terms before accepting',hours:'Agree hours with employer',featured:cat==='Agriculture'});
+}
+saveDB();
+
+
+// Hide retired categories while retaining any existing records for historical references.
+const retiredWork = new Set(['Office','General Help']);
+db.retiredJobs = db.retiredJobs || [];
+for(const job of db.jobs.filter(j=>retiredWork.has(j.cat))){if(!db.retiredJobs.some(j=>j.id===job.id))db.retiredJobs.push(job);}
+db.jobs = db.jobs.filter(j=>!retiredWork.has(j.cat));
+db.workers = db.workers.filter(w=>w.role!=='Office Assistant' && w.role!=='General Helper');
+const addedWorkExamples = [["Pet Caretaker — Daily Pet Care", "Pet Caretaker", ["Pet feeding", "Dog walking"], "Help with feeding, walks and agreed pet-care routines. Discuss animal handling, emergency contacts and owner instructions."], ["Security Guard — Building Watch", "Security Guard", ["Access monitoring", "Safety reporting"], "Monitor access and report safety concerns. Confirm shift length, training, licensing requirements and emergency procedures."], ["Painter — Home Wall Painting", "Painter", ["Surface preparation", "Painting"], "Prepare walls and apply paint. Agree scope, material costs, ventilation, protective equipment and height safety."], ["Water Service — Tank & Pump Care", "Water Service", ["Tank cleaning", "Pump maintenance"], "Help with agreed tank or pump maintenance. Specialist work needs suitable training and safe procedures; no unsafe confined-space entry."], ["Water Can Supplier — Local Delivery", "Water Can Supplier", ["Water can delivery", "Safe handling"], "Supply and deliver drinking-water cans. Confirm quality requirements, delivery area, lifting limits, transport and customer payments."], ["Home Teacher — Home Tuition", "Home Teacher", ["Teaching", "Lesson planning"], "Provide tuition in agreed subjects and class levels. Confirm qualifications, lesson schedule, safeguarding and guardian consent."], ["Carpenter — Furniture & Wood Repairs", "Carpenter", ["Woodwork", "Furniture repair"], "Assemble or repair furniture and wooden fittings. Agree measurements, tools, materials and safe use of equipment."]];
+addedWorkExamples.forEach(([title,cat,skills,desc],i)=>{
+ const id=1001+i;
+ if(!db.jobs.some(j=>j.id===id))db.jobs.push({id,title,cat,skills,desc,company:'Local Requirement (Demo)',type:cat==='Home Teacher'?'Part-time':'Contract',salary:null,salType:cat==='Home Teacher'?'per lesson':'per task',city:'Guntur',dist:3,exp:'Relevant skills required',vac:1,filled:0,urgent:false,verified:false,posted:'Demo example',benefits:'Agree terms before accepting',hours:'Agree hours with employer',featured:false,payUnconfirmed:true});
+});
+saveDB();
+
+let currentUser=JSON.parse(localStorage.getItem('wc_user')||'null');
+let pendingJobPost=null;
+let authMode='login', authRole='worker', otpSent=false, activeCat='', urgentOnly=false, activeChat=1;
+const $=id=>document.getElementById(id);
+const PIPELINE=['Applied','Under Review','Shortlisted','Interview','Offer','Accepted','Joined','Completed'];
+
+// ============ I18N ============
+const I18N={
+  en:{heroTitle:'Farm work to everyday help.<br><span>Find your next opportunity.</span>',heroSub:'SETUVA connects farmers, households and businesses with workers for farming, cleaning, gardening, loading, packing and everyday tasks. See our source-linked, category-specific worker pay guide. Final pay depends on the task, hours and agreed terms. Free for workers.',searchBtn:'Search Jobs',featured:'Featured Jobs Near You'},
+  hi:{heroTitle:'ऐसा काम खोजें जो <span>आपके लिए हो।</span><br>घंटों में कामगार नियुक्त करें।',heroSub:'SETUVA दैनिक मजदूरों, कुशल पेशेवरों और व्यवसायों को कौशल, स्थान, वेतन और उपलब्धता के आधार पर मिलाता है। कोई बिचौलिया नहीं। कोई छिपी फीस नहीं।',searchBtn:'नौकरी खोजें',featured:'आपके पास की नौकरियाँ'},
+  te:{heroTitle:'మీకు <span>సరిపోయే పని</span> కనుగొనండి.<br>గంటల్లో కార్మికులను నియమించండి.',heroSub:'SETUVA నైపుణ్యాలు, స్థలం, జీతం మరియు లభ్యత ఆధారంగా కార్మికులు మరియు వ్యాపారాలను కలుపుతుంది. మధ్యవర్తులు లేరు. దాచిన రుసుములు లేవు.',searchBtn:'ఉద్యోగాలు వెతకండి',featured:'మీ సమీపంలోని ఉద్యోగాలు'},
+  kn:{heroTitle:'ನಿಮಗೆ <span>ಸರಿಹೊಂದುವ ಕೆಲಸ</span> ಹುಡುಕಿ.<br>ಗಂಟೆಗಳಲ್ಲಿ ಕಾರ್ಮಿಕರನ್ನು ನೇಮಿಸಿ.',heroSub:'SETUVA ಕೌಶಲ್ಯ, ಸ್ಥಳ, ವೇತನ ಮತ್ತು ಲಭ್ಯತೆಯ ಆಧಾರದ ಮೇಲೆ ಕಾರ್ಮಿಕರು ಮತ್ತು ವ್ಯವಹಾರಗಳನ್ನು ಹೊಂದಿಸುತ್ತದೆ. ಮಧ್ಯವರ್ತಿಗಳಿಲ್ಲ. ಗುಪ್ತ ಶುಲ್ಕಗಳಿಲ್ಲ.',searchBtn:'ಕೆಲಸ ಹುಡುಕಿ',featured:'ನಿಮ್ಮ ಸಮೀಪದ ಕೆಲಸಗಳು'},
+  ta:{heroTitle:'உங்களுக்கு <span>பொருத்தமான வேலை</span> கண்டறியுங்கள்.<br>மணி நேரத்தில் தொழிலாளர்களை நியமியுங்கள்.',heroSub:'SETUVA திறன், இடம், சம்பளம் மற்றும் கிடைக்கும் தன்மையின் அடிப்படையில் தொழிலாளர்களையும் வணிகங்களையும் பொருத்துகிறது. இடைத்தரகர்கள் இல்லை. மறைந்த கட்டணங்கள் இல்லை.',searchBtn:'வேலைகளைத் தேடு',featured:'உங்கள் அருகிலுள்ள வேலைகள்'},
+  mr:{heroTitle:'तुमच्यासाठी <span>योग्य काम</span> शोधा.<br>तासाभरात कामगार नेमा.',heroSub:'SETUVA कौशल्ये, स्थान, पगार आणि उपलब्धता यावर आधारित कामगार आणि व्यवसायांना जोडते. मध्यस्थ नाहीत. छुपे शुल्क नाहीत.',searchBtn:'नोकऱ्या शोधा',featured:'तुमच्या जवळच्या नोकऱ्या'}
+};
+const FARM_TRANSLATIONS={"en": {"farmCategory": "Farming", "farmHeading": "Farmer requirements", "farmLanguage": "Choose your language", "farmTasks": "Sowing, harvesting, weeding, irrigation, crop sorting and other farm work.", "farmFind": "Find farm work", "farmHire": "Hire farm workers", "farmPay": "Approx. 530–690 INR per day. Agree final pay and hours before starting."}, "hi": {"farmCategory": "खेती", "farmHeading": "किसानों की आवश्यकताएँ", "farmLanguage": "अपनी भाषा चुनें", "farmTasks": "बुवाई, कटाई, निराई, सिंचाई, फसल छँटाई और अन्य कृषि कार्य।", "farmFind": "खेती का काम खोजें", "farmHire": "खेत के लिए कामगार खोजें", "farmPay": "अनुमानित 530–690 INR प्रतिदिन। काम शुरू करने से पहले मजदूरी और समय तय करें।"}, "te": {"farmCategory": "వ్యవసాయం", "farmHeading": "రైతుల అవసరాలు", "farmLanguage": "మీ భాషను ఎంచుకోండి", "farmTasks": "విత్తడం, కోత, కలుపు తీయడం, నీరు పెట్టడం, పంట వేరు చేయడం మరియు ఇతర వ్యవసాయ పనులు.", "farmFind": "వ్యవసాయ పని వెతకండి", "farmHire": "వ్యవసాయ కార్మికులను నియమించండి", "farmPay": "రోజుకు సుమారు 530–690 INR. పని ప్రారంభించే ముందు వేతనం, పని వేళలు నిర్ణయించుకోండి."}, "kn": {"farmCategory": "ಕೃಷಿ", "farmHeading": "ರೈತರ ಅಗತ್ಯಗಳು", "farmLanguage": "ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ", "farmTasks": "ಬಿತ್ತನೆ, ಕೊಯ್ಲು, ಕಳೆ ತೆಗೆಯುವುದು, ನೀರಾವರಿ, ಬೆಳೆ ವಿಂಗಡಣೆ ಮತ್ತು ಇತರ ಕೃಷಿ ಕೆಲಸಗಳು.", "farmFind": "ಕೃಷಿ ಕೆಲಸ ಹುಡುಕಿ", "farmHire": "ಕೃಷಿ ಕಾರ್ಮಿಕರನ್ನು ನೇಮಿಸಿ", "farmPay": "ದಿನಕ್ಕೆ ಅಂದಾಜು 530–690 INR. ಕೆಲಸ ಪ್ರಾರಂಭಿಸುವ ಮೊದಲು ಕೂಲಿ ಮತ್ತು ಸಮಯವನ್ನು ಒಪ್ಪಿಕೊಳ್ಳಿ."}, "ta": {"farmCategory": "விவசாயம்", "farmHeading": "விவசாயிகளின் தேவைகள்", "farmLanguage": "உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்", "farmTasks": "விதைத்தல், அறுவடை, களை எடுத்தல், நீர்ப்பாசனம், பயிர் தரம் பிரித்தல் மற்றும் பிற விவசாய வேலைகள்.", "farmFind": "விவசாய வேலை தேடுங்கள்", "farmHire": "விவசாயத் தொழிலாளர்களை நியமிக்கவும்", "farmPay": "நாளுக்கு தோராயமாக 530–690 INR. வேலை தொடங்கும் முன் ஊதியம் மற்றும் நேரத்தை உறுதிசெய்யவும்."}, "mr": {"farmCategory": "शेती", "farmHeading": "शेतकऱ्यांच्या गरजा", "farmLanguage": "तुमची भाषा निवडा", "farmTasks": "पेरणी, कापणी, खुरपणी, सिंचन, पिकांची वर्गवारी आणि इतर शेतीकामे.", "farmFind": "शेतीचे काम शोधा", "farmHire": "शेतमजूर शोधा", "farmPay": "अंदाजे 530–690 INR प्रतिदिन. काम सुरू करण्यापूर्वी मजुरी आणि वेळ ठरवा."}};
+for(const l of Object.keys(FARM_TRANSLATIONS)) Object.assign(I18N[l],FARM_TRANSLATIONS[l]);
+const SIMPLE_TRANSLATIONS={"en": {"heroTitle": "Find work. Find a worker.", "heroSub": "Farming, cleaning, packing and everyday help. Choose an option below. Free for workers.", "simpleFind": "Find Work", "simpleFindHint": "Choose a work type and see jobs.", "simpleHire": "Hire a Worker", "simpleHireHint": "Tell us what help you need.", "simpleSearchLabel": "What work are you looking for?", "featured": "Available work"}, "hi": {"heroTitle": "काम खोजें। कामगार खोजें।", "heroSub": "खेती, सफाई, पैकिंग और रोज़मर्रा के काम। नीचे विकल्प चुनें। कामगारों के लिए मुफ्त।", "simpleFind": "काम खोजें", "simpleFindHint": "काम का प्रकार चुनें और नौकरियाँ देखें।", "simpleHire": "कामगार खोजें", "simpleHireHint": "बताएँ आपको किस काम में मदद चाहिए।", "simpleSearchLabel": "आप कौन-सा काम खोज रहे हैं?", "featured": "उपलब्ध काम"}, "te": {"heroTitle": "పని వెతకండి. కార్మికులను కనుగొనండి.", "heroSub": "వ్యవసాయం, శుభ్రపరచడం, ప్యాకింగ్ మరియు రోజువారీ పనులు. కింద ఒక ఎంపికను ఎంచుకోండి. కార్మికులకు ఉచితం.", "simpleFind": "పని వెతకండి", "simpleFindHint": "పని రకాన్ని ఎంచుకుని ఉద్యోగాలు చూడండి.", "simpleHire": "కార్మికులను నియమించండి", "simpleHireHint": "మీకు ఏ సహాయం కావాలో చెప్పండి.", "simpleSearchLabel": "మీరు ఏ పని వెతుకుతున్నారు?", "featured": "అందుబాటులో ఉన్న పనులు"}, "kn": {"heroTitle": "ಕೆಲಸ ಹುಡುಕಿ. ಕಾರ್ಮಿಕರನ್ನು ಹುಡುಕಿ.", "heroSub": "ಕೃಷಿ, ಸ್ವಚ್ಛತೆ, ಪ್ಯಾಕಿಂಗ್ ಮತ್ತು ದೈನಂದಿನ ಕೆಲಸಗಳು. ಕೆಳಗೆ ಆಯ್ಕೆಮಾಡಿ. ಕಾರ್ಮಿಕರಿಗೆ ಉಚಿತ.", "simpleFind": "ಕೆಲಸ ಹುಡುಕಿ", "simpleFindHint": "ಕೆಲಸದ ಪ್ರಕಾರ ಆಯ್ಕೆಮಾಡಿ ಅವಕಾಶಗಳನ್ನು ನೋಡಿ.", "simpleHire": "ಕಾರ್ಮಿಕರನ್ನು ನೇಮಿಸಿ", "simpleHireHint": "ನಿಮಗೆ ಯಾವ ಸಹಾಯ ಬೇಕೆಂದು ತಿಳಿಸಿ.", "simpleSearchLabel": "ನೀವು ಯಾವ ಕೆಲಸ ಹುಡುಕುತ್ತಿದ್ದೀರಿ?", "featured": "ಲಭ್ಯವಿರುವ ಕೆಲಸಗಳು"}, "ta": {"heroTitle": "வேலை தேடுங்கள். பணியாளரைத் தேடுங்கள்.", "heroSub": "விவசாயம், சுத்தம் செய்தல், பேக்கிங் மற்றும் அன்றாட வேலைகள். கீழே தேர்வு செய்யுங்கள். தொழிலாளர்களுக்கு இலவசம்.", "simpleFind": "வேலை தேடுங்கள்", "simpleFindHint": "வேலை வகையைத் தேர்ந்தெடுத்து வாய்ப்புகளைப் பாருங்கள்.", "simpleHire": "பணியாளரை நியமிக்கவும்", "simpleHireHint": "என்ன உதவி வேண்டும் என்று சொல்லுங்கள்.", "simpleSearchLabel": "என்ன வேலை தேடுகிறீர்கள்?", "featured": "கிடைக்கும் வேலைகள்"}, "mr": {"heroTitle": "काम शोधा. कामगार शोधा.", "heroSub": "शेती, स्वच्छता, पॅकिंग आणि रोजची कामे. खाली पर्याय निवडा. कामगारांसाठी मोफत.", "simpleFind": "काम शोधा", "simpleFindHint": "कामाचा प्रकार निवडा आणि नोकऱ्या पहा.", "simpleHire": "कामगार शोधा", "simpleHireHint": "तुम्हाला कोणती मदत हवी ते सांगा.", "simpleSearchLabel": "तुम्ही कोणते काम शोधत आहात?", "featured": "उपलब्ध कामे"}};
+for(const l of Object.keys(SIMPLE_TRANSLATIONS)) Object.assign(I18N[l],SIMPLE_TRANSLATIONS[l]);
+function setLang(l){ const d=I18N[l]||I18N.en; document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n; if(d[k]) el.innerHTML=d[k]}); document.documentElement.lang=l; localStorage.setItem('anvitti_language',l); document.querySelectorAll('[data-farm-lang]').forEach(b=>{b.classList.toggle('active',b.dataset.farmLang===l);b.setAttribute('aria-pressed',String(b.dataset.farmLang===l));}); $('langSel').value=l; const pl=$('profLang'); if(pl) pl.value=l; toast('Language updated ✓'); }
+
+// ============ HELPERS ============
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),2600); }
+function closeModal(id){ $(id).classList.remove('on'); }
+function toggleTheme(force){ const cur=document.documentElement.getAttribute('data-theme')==='dark'; const next=force!==undefined?force:!cur; document.documentElement.setAttribute('data-theme',next?'dark':'light'); const c=$('darkChk'); if(c) c.checked=next; }
+const PAY_GUIDE = {"Agriculture": {"label": "Farm work", "min": 530, "max": 690, "unit": "per day", "source": "https://labourbureau.gov.in/rural-wages", "period": "Jan 2026", "basis": "General agricultural labour and harvesting; AP rural, Jan 2026", "reference": [599.44, 623.74], "method": "SETUVA planning band: 90% of lower reference to 110% of upper reference, rounded outward to 10 INR. Not a measured market range."}, "Cleaning": {"label": "Cleaning", "min": 410, "max": 510, "unit": "per day", "source": "https://labourbureau.gov.in/rural-wages", "period": "Jan 2026", "basis": "Sweeping/cleaning; AP rural, Jan 2026", "reference": [462, 462], "method": "SETUVA planning band: 90% of lower reference to 110% of upper reference, rounded outward to 10 INR. Not a measured market range."}, "Gardening": {"label": "Gardening", "min": 520, "max": 650, "unit": "per day", "source": "https://labourbureau.gov.in/rural-wages", "period": "Jan 2026", "basis": "Horticulture proxy, not urban gardening quotes; AP rural, Jan 2026", "reference": [583.36, 583.36], "method": "SETUVA planning band: 90% of lower reference to 110% of upper reference, rounded outward to 10 INR. Not a measured market range."}, "Loading": {"label": "Loading / unloading", "min": 520, "max": 650, "unit": "per day", "source": "https://labourbureau.gov.in/rural-wages", "period": "Jan 2026", "basis": "Non-agricultural labour including porters/loaders; AP rural, Jan 2026", "reference": [583.31, 583.31], "method": "SETUVA planning band: 90% of lower reference to 110% of upper reference, rounded outward to 10 INR. Not a measured market range."}, "General Help": {"label": "General help", "min": 520, "max": 650, "unit": "per day", "source": "https://labourbureau.gov.in/rural-wages", "period": "Jan 2026", "basis": "Non-agricultural labour proxy, not task-specific; AP rural, Jan 2026", "reference": [583.31, 583.31], "method": "SETUVA planning band: 90% of lower reference to 110% of upper reference, rounded outward to 10 INR. Not a measured market range."}, "Construction": {"label": "Construction helper", "min": 520, "max": 650, "unit": "per day", "source": "https://labourbureau.gov.in/rural-wages", "period": "Jan 2026", "basis": "Construction workers; AP rural, Jan 2026", "reference": [583.68, 583.68], "method": "SETUVA planning band: 90% of lower reference to 110% of upper reference, rounded outward to 10 INR. Not a measured market range."}, "Electrician": {"label": "Electrician", "min": 650, "max": 810, "unit": "per day", "source": "https://labourbureau.gov.in/rural-wages", "period": "Jan 2026", "basis": "Electrician; AP rural, Jan 2026", "reference": [730.04, 730.04], "method": "SETUVA planning band: 90% of lower reference to 110% of upper reference, rounded outward to 10 INR. Not a measured market range."}, "Plumber": {"label": "Plumber", "min": 660, "max": 820, "unit": "per day", "source": "https://labourbureau.gov.in/rural-wages", "period": "Jan 2026", "basis": "Plumbers; AP rural, Jan 2026", "reference": [740.32, 740.32], "method": "SETUVA planning band: 90% of lower reference to 110% of upper reference, rounded outward to 10 INR. Not a measured market range."}, "Packing": {"label": "Packing", "min": 550, "max": 640, "unit": "per day equivalent", "source": "https://www.workindia.in/jobs/packing_helper-guntur-guntur-6917234/", "period": "2025 listing", "basis": "Guntur advertisement: 14,500–16,500 INR/month. Date displayed inconsistently as 10/4/2025 and 4/10/2025; year only retained. Availability unverified.", "reference": [14500, 16500], "method": "Monthly advertised range divided by an assumed 26 working days, rounded outward to 10 INR. Not an actual daily offer; leave, benefits, overtime and hours not inferred."}};
+delete PAY_GUIDE['General Help'];
+function benchmarkText(cat){const r=PAY_GUIDE[cat];return r?'Approx. '+r.min+'–'+r.max+' INR '+r.unit:'No researched benchmark';}
+function isDemoJob(j){return (j.id>=1&&j.id<=8)||(j.id>=901&&j.id<=906);}
+function fmtSalary(j){
+ if(j.payUnconfirmed || j.salary===null) return "Pay to be agreed · "+(j.salType||"per task");
+ if(isDemoJob(j) && j.salType!=='per month' && PAY_GUIDE[j.cat] && ['Guntur','Vijayawada'].includes(j.city)) return benchmarkText(j.cat);
+ return Number(j.salary||0).toLocaleString('en-IN')+' INR '+(j.salType||'per day')+(isDemoJob(j)?' (demo offer)':' (proposed)');
+}
+function workerPay(w){const cat=Object.keys(PAY_GUIDE).find(c=>w.role.toLowerCase().includes(c.toLowerCase()));return cat?benchmarkText(cat):Number(w.wage).toLocaleString('en-IN')+' INR '+(w.wage>5000?'per month':'per day')+' (demo expectation)';}
+function jobPayNote(j){return isDemoJob(j)&&j.salType!=='per month'&&PAY_GUIDE[j.cat]&&['Guntur','Vijayawada'].includes(j.city)?'<a href="#payGuide" onclick="openPayGuide();return false" style="color:var(--blue)">AP planning estimate · source & method ↗</a>':'Employer-proposed/demo amount; not externally verified';}
+function openPayGuide(){goLanding();document.getElementById('payGuide').scrollIntoView({behavior:'smooth'});}
+function renderPayGuide(){
+ $('payGuideRows').innerHTML=Object.entries(PAY_GUIDE).map(([cat,r])=>`<tr><td><b>${r.label}</b></td><td>${benchmarkText(cat)}</td><td>${r.period}<br>${r.basis}</td><td><a href="${r.source}" target="_blank" rel="noopener noreferrer" style="color:var(--blue);text-decoration:underline">${cat==='Packing'?'Guntur listing':'Labour Bureau'}</a></td></tr>`).join('');
+}
+function matchScore(job, workerSkills){
+  const skills=workerSkills||['Wiring','Fault finding'];
+  const overlap=job.skills.filter(s=>skills.some(w=>w.toLowerCase().includes(s.toLowerCase().split(' ')[0]))).length;
+  const skillScore=Math.min(100, 40 + overlap*22);
+  const distScore=Math.max(40, 100 - job.dist*5);
+  const salScore= job.salary>=800?92: job.salary>=600?85:78;
+  const total=Math.round(skillScore*0.4 + distScore*0.2 + salScore*0.2 + 85*0.2);
+  return {total:Math.min(98,total), skill:skillScore, dist:distScore, sal:salScore};
+}
+function scoreForCurrentUser(job){
+  const skills = currentUser && currentUser.skills ? currentUser.skills : ['Wiring','Fault finding','Panel work'];
+  return matchScore(job, skills);
+}
+
+// ============ LANDING RENDER ============
+function jobCard(j, compact){
+  const s=scoreForCurrentUser(j);
+  return `<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+      <div style="display:flex;gap:10px;align-items:center"><div class="avatar" style="background:${j.urgent?'linear-gradient(135deg,#EF4444,#F59E0B)':'linear-gradient(135deg,#20764E,#245FC5)'}">${j.company[0]}</div><div><b style="font-size:14px">${j.company}</b><div style="font-size:12px;color:var(--muted)">${j.verified?'✓ Verified Employer':''} • ${j.posted}</div></div></div>
+      ${j.urgent?'<span class="tag urgent">🚨 URGENT</span>': j.featured?'<span class="tag">⭐ Featured</span>':''}
+    </div>
+    <h3>${j.title}</h3>
+    <div class="meta"><span>📍 ${j.city} • ${j.dist} km</span><span>🕐 ${j.type}</span><span>👥 ${j.vac-j.filled}/${j.vac} open</span></div>
+    <div class="tags">${j.skills.map(s=>`<span class="tag">${s}</span>`).join('')}<span class="tag green">${j.exp}</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="salary">${fmtSalary(j)}<small style="display:block;font-size:11px;font-weight:500">${jobPayNote(j)}</small></span><span style="font-size:12px;color:var(--muted)">+ ${j.benefits}</span></div>
+    <div style="margin-top:10px;background:var(--bg);border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;font-weight:700;color:var(--muted)">AI MATCH</span><b style="color:var(--blue)">${s.total}%</b></div>
+    <div class="card-foot"><button class="btn btn-outline btn-sm" onclick="openJob(${j.id})">View Details</button><button class="btn btn-primary btn-sm" onclick="applyJob(${j.id})">Apply Now →</button></div>
+  </div>`;
+}
+function workSections(list,context,selected,showEmpty){
+ const cats=WORK_CATEGORIES.filter(c=>!selected||c.name===selected);
+ return cats.map((c,index)=>{
+  const jobs=list.filter(j=>j.cat===c.name);
+  if(!jobs.length&&!showEmpty) return '';
+  const headingId='work-'+context+'-'+WORK_CATEGORIES.indexOf(c);
+  return `<section class="work-category" aria-labelledby="${headingId}"><div class="work-category-heading"><div><h3 id="${headingId}">${c.icon} ${c.name==='Agriculture'?'<span data-i18n="farmCategory">'+(I18N[$('langSel').value]?.farmCategory||'Farming')+'</span>':c.label}</h3><p>${c.description}</p></div><span class="work-count">${jobs.length} ${jobs.length===1?'listing':'listings'}</span></div><div class="grid">${jobs.length?jobs.map(j=>jobCard(j)).join(''):'<p class="empty-work">No requirements posted in this category yet.</p>'}</div></section>`;
+ }).join('');
+}
+function setupWorkCategories(){
+ $('quickChips').innerHTML='<button class="chip active" onclick="filterCat(\'\',this)">All Work</button>'+WORK_CATEGORIES.filter(c=>c.name!=='Other').map(c=>`<button class="chip" onclick="filterCat('${c.name}',this)">${c.icon} ${c.name==='Agriculture'?'<span data-i18n="farmCategory">Farming</span>':c.label}</button>`).join('')+'<button class="chip" onclick="filterUrgent(this)">🚨 Urgent Hiring</button>';
+ $('f_cat').innerHTML=WORK_CATEGORIES.map(c=>`<option value="${c.name}" ${c.name==='Agriculture'?'data-i18n="farmCategory"':''}>${c.label}</option>`).join('');
+}
+
+function renderJobs(){
+  let list=[...db.jobs];
+  const q=($('heroSearch').value||'').toLowerCase();
+  const city=$('heroCity').value;
+  const type=$('typeSel').value;
+  const sort=$('sortSel').value;
+  if(activeCat) list=list.filter(j=>j.cat===activeCat);
+  if(urgentOnly) list=list.filter(j=>j.urgent);
+  if(city) list=list.filter(j=>j.city===city);
+  if(type) list=list.filter(j=>j.type===type);
+  if(q) list=list.filter(j=>(j.title+j.company+j.skills.join(' ')+j.city).toLowerCase().includes(q));
+  if(sort==='salary') list.sort((a,b)=>b.salary-a.salary);
+  else if(sort==='distance') list.sort((a,b)=>a.dist-b.dist);
+  else if(sort==='urgent') list.sort((a,b)=>(b.urgent?1:0)-(a.urgent?1:0));
+  else list.sort((a,b)=>(b.cat==='Agriculture')-(a.cat==='Agriculture') || scoreForCurrentUser(b).total-scoreForCurrentUser(a).total);
+  $('jobsGrid').innerHTML=workSections(list,'public',activeCat,!q&&!city&&!type&&!urgentOnly);
+  $('jobsEmpty').style.display=list.length?'none':'block';
+  $('jobCountText').textContent=list.length+' example jobs • Review pay and work details before applying';
+  renderHeroMatches(); renderMap();
+}
+function renderHeroMatches(){
+  const top=[...db.jobs].sort((a,b)=>scoreForCurrentUser(b).total-scoreForCurrentUser(a).total).slice(0,3);
+  $('heroMatches').innerHTML=top.map(j=>{const s=scoreForCurrentUser(j);return `<div class="match-row"><div class="avatar" style="background:linear-gradient(135deg,#20764E,#245FC5)">${j.company[0]}</div><div style="min-width:0"><b style="font-size:14px">${j.title}</b><div style="font-size:12px;color:var(--muted)">${j.company} • ${j.city} • ${fmtSalary(j)}</div></div><div class="score"><b>${s.total}%</b><div class="progress"><i style="width:${s.total}%"></i></div></div></div>`}).join('');
+}
+function renderMap(){
+  const r=parseInt($('radiusRange').value||25);
+  $('radiusVal').textContent=r+' km'; $('mapRadiusText').textContent=r+' km';
+  const visible=db.jobs.filter(j=>j.dist<=r+15);
+  const pos=[[18,22],[32,55],[55,30],[68,62],[45,78],[78,40],[25,80],[60,15]];
+  $('mapPins').innerHTML=visible.map((j,i)=>{const p=pos[i%pos.length];return `<div class="pin ${j.urgent?'urgent':''}" style="left:${p[0]}%;top:${p[1]}%" onclick="openJob(${j.id})"><div class="pin-dot"><span>${j.urgent?'!':'•'}</span></div><div class="pin-label">${j.title.split('—')[0].trim()} • ${j.dist}km</div></div>`}).join('')+`<div class="pin" style="left:50%;top:50%"><div class="pin-dot" style="background:#16A34A"><span>●</span></div><div class="pin-label">You • Guntur</div></div>`;
+}
+function updateRadius(v){ renderMap(); }
+function filterCat(cat,el){ activeCat=cat; urgentOnly=false; document.querySelectorAll('#quickChips .chip').forEach(c=>c.classList.remove('active')); el.classList.add('active'); renderJobs(); $('jobsSec').scrollIntoView({behavior:'smooth'}); }
+function filterUrgent(el){ urgentOnly=true; activeCat=''; document.querySelectorAll('#quickChips .chip').forEach(c=>c.classList.remove('active')); el.classList.add('active'); renderJobs(); $('jobsSec').scrollIntoView({behavior:'smooth'}); }
+function resetFilters(){ activeCat=''; urgentOnly=false; $('heroSearch').value=''; $('heroCity').value=''; $('typeSel').value=''; renderJobs(); }
+function doSearch(){ renderJobs(); $('jobsSec').scrollIntoView({behavior:'smooth'}); }
+function showLandingSection(id){ $('landing').style.display='block'; $('appShell').classList.remove('on'); document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); }
+function goLanding(){ showLandingSection('jobsSec'); window.scrollTo({top:0,behavior:'smooth'}); }
+function voiceSearch(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ toast('Voice search: try saying "Electrician in Guntur" — demo text filled'); $('heroSearch').value='Electrician Guntur'; doSearch(); return; }
+  const rec=new SR(); rec.lang='en-IN'; toast('🎤 Listening... speak now');
+  rec.onresult=e=>{ $('heroSearch').value=e.results[0][0].transcript; doSearch(); };
+  rec.onerror=()=>{ $('heroSearch').value='Electrician Guntur'; doSearch(); };
+  rec.start();
+}
+
+// ============ JOB DETAIL & APPLY ============
+function openJob(id){
+  const j=db.jobs.find(x=>x.id===id); if(!j) return;
+  const s=scoreForCurrentUser(j);
+  $('jobDetail').innerHTML=`
+    <div style="display:flex;gap:12px;align-items:center"><div class="avatar" style="width:56px;height:56px;font-size:20px;background:linear-gradient(135deg,#20764E,#245FC5)">${j.company[0]}</div><div><h2 style="margin:0">${j.title}</h2><div style="color:var(--muted);font-size:14px">${j.company} • ${j.verified?'Demo verification badge':'Not verified'} • ${j.posted}</div></div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0">
+      <div class="kpi"><b style="font-size:18px">${fmtSalary(j)}</b><span>${jobPayNote(j)}</span></div>
+      <div class="kpi"><b style="font-size:18px">${j.dist} km</b><span>Distance</span></div>
+      <div class="kpi"><b style="font-size:18px">${j.vac-j.filled}/${j.vac}</b><span>Vacancies</span></div>
+      <div class="kpi"><b style="font-size:18px">${s.total}%</b><span>AI Match</span></div>
+    </div>
+    <div style="background:var(--blue-light);border-radius:14px;padding:14px;margin-bottom:14px">
+      <b>🤖 Why this job fits you (AI Explanation)</b>
+      <ul style="margin:8px 0 0 18px;font-size:14px;color:var(--muted)">
+        <li>Skill match: <b style="color:var(--text)">${s.skill}%</b> — you have ${j.skills[0]} & ${j.skills[1]||''}</li>
+        <li>Location: only ${j.dist} km away — easy commute</li>
+        <li>Pay reference: ${fmtSalary(j)}. Compare with your expectation and confirm final terms</li>
+        <li>Availability: employer needs workers ${j.urgent?'urgently — high chance of quick selection':'soon'}</li>
+      </ul>
+    </div>
+    <p style="font-size:15px">${j.desc}</p>
+    <div class="tags" style="margin-top:12px">${j.skills.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;font-size:14px">
+      <div><b>Hours:</b> ${j.hours}</div><div><b>Benefits:</b> ${j.benefits}</div><div><b>Type:</b> ${j.type}</div><div><b>Experience:</b> ${j.exp}</div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn btn-primary" style="flex:1;justify-content:center" onclick="applyJob(${j.id});closeModal('jobModal')">Apply Now →</button><button class="btn btn-outline" onclick="toast('Saved to wishlist ♥')">♡ Save</button><button class="btn btn-outline" onclick="toast('Thanks! Our team will review this listing.')">🚩 Report</button></div>
+    <p style="font-size:12px;color:var(--muted);margin-top:10px;text-align:center">No recruitment fee charged to workers • Report if employer asks for money</p>`;
+  $('jobModal').classList.add('on');
+}
+function applyJob(id){
+  if(!currentUser){ openAuth('login'); toast('Please login to apply'); return; }
+  const j=db.jobs.find(x=>x.id===id);
+  const s=scoreForCurrentUser(j);
+  db.applications.unshift({id:Date.now(),jobId:id,worker:currentUser.name,status:'Applied',date:'Just now',match:s.total});
+  db.notifications.unshift({t:`✅ Application sent for "${j.title}" at ${j.company} (${s.total}% match)`,time:'Just now',read:false});
+  saveDB(); updateNotifDot();
+  toast(`✅ Applied for ${j.title}! Employer notified.`);
+  if($('appShell').classList.contains('on')){ renderTracker(); renderDashboard(); }
+}
+
+// ============ AUTH ============
+function startJobPost(category){
+ pendingJobPost={category:category||''};
+ if(!currentUser || currentUser.role!=='employer'){
+  openAuth('login','employer');
+  $('authSub').textContent='Sign in as an employer to post your requirement. Email sign-in is demo-only; real SMS requires provider setup.';
+  return;
+ }
+ openJobPostForm(category);
+}
+function openJobPostForm(category){
+ if(!currentUser || currentUser.role!=='employer'){startJobPost(category);return;}
+ pendingJobPost=null;
+ enterAppIfNeeded();
+ switchView('postjob');
+ $('postResult').hidden=true; $('jobPostFields').hidden=false;
+ $('publishJobBtn').disabled=false; $('postError').textContent='';
+ if(category && WORK_CATEGORIES.some(c=>c.name===category))$('f_cat').value=category;
+ $('f_title').focus({preventScroll:true});
+}
+function openAuth(mode,role){ authMode=mode||'login'; if(role) authRole=role; $('authModal').classList.add('on'); authTab(authMode); setRole(authRole); }
+function authTab(m){ authMode=m; $('tabLogin').className=m==='login'?'btn btn-primary':'btn btn-outline'; $('tabRegister').className=m==='register'?'btn btn-primary':'btn btn-outline'; $('tabLogin').style.flex=1; $('tabRegister').style.flex=1; $('authTitle').textContent=m==='login'?'Welcome back':'Create your account'; $('authBtn').textContent=m==='login'?'Login →':'Create Account →'; }
+function setRole(r){ authRole=r; $('roleWorker').className=r==='worker'?'btn btn-primary':'btn btn-outline'; $('roleEmployer').className=r==='employer'?'btn btn-primary':'btn btn-outline'; }
+function fillDemo(r){ if(r==='worker'){ $('a_email').value='worker@demo.com'; $('a_pass').value='worker123'; $('a_name').value='Ramesh Kumar'; setRole('worker'); } if(r==='employer'){ $('a_email').value='employer@demo.com'; $('a_pass').value='employer123'; $('a_name').value='Sri Sai Constructions'; setRole('employer'); } if(r==='admin'){ $('a_email').value='admin@demo.com'; $('a_pass').value='admin123'; $('a_name').value='Admin'; setRole('employer'); } authTab('login'); }
+function normalizedPhone(){
+  let n=$('a_phone').value.replace(/[\s()-]/g,'');
+  if(/^[6-9]\d{9}$/.test(n)) n='+91'+n;
+  if(!/^\+91[6-9]\d{9}$/.test(n)) throw new Error('Enter a valid 10-digit Indian mobile number, with optional +91.');
+  return n;
+}
+async function otpRequest(path, body){
+  const r=await fetch('/api/otp/'+path,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(body)});
+  let d; try{d=await r.json();}catch(e){throw new Error('SMS service is unavailable. Ask the administrator to start the OTP-enabled server.');}
+  if(!r.ok) throw new Error(d.error||'SMS verification failed.'); return d;
+}
+async function sendOtp(){
+  const btn=$('sendOtpBtn'); btn.disabled=true;
+  try{
+    const phone=normalizedPhone();
+    $('otpStatus').textContent='Requesting SMS…';
+    await otpRequest('send',{phone});
+    otpSent=true; $('otpBox').style.display='block'; $('a_otp').value='';
+    $('authBtn').textContent='Verify OTP & Continue';
+    $('otpStatus').textContent='SMS requested for '+phone.slice(0,3)+' ••••••'+phone.slice(-4)+'. Delivery may take a moment. Request another code after 60 seconds.';
+    $('a_otp').focus(); btn.textContent='Resend SMS OTP';
+  }catch(e){$('otpStatus').textContent=e.message;}
+  finally{btn.disabled=false;}
+}
+async function verifyPhoneOtp(){
+  const btn=$('authBtn');btn.disabled=true;
+  try{
+    const phone=normalizedPhone(), code=$('a_otp').value.trim();
+    if(!/^\d{6}$/.test(code)) throw new Error('Enter the 6-digit code from your SMS.');
+    const result=await otpRequest('verify',{phone,code});
+    if(!result.verified) throw new Error('Verification failed.');
+    otpSent=false; $('otpBox').style.display='none';
+    doLogin({name:$('a_name').value.trim()||'Verified mobile user',phone:result.phone,phoneVerified:true,role:authRole==='employer'?'employer':'worker',skills:[],city:'Guntur',wage:600});
+  }catch(e){$('otpStatus').textContent=e.message;}
+  finally{btn.disabled=false;}
+}
+function googleLogin(){ doLogin({name:'Ramesh Kumar',email:'ramesh@gmail.com',role:'worker',skills:['Wiring','Fault finding'],city:'Guntur',wage:850}); }
+function doAuth(){
+  const email=$('a_email').value.trim(), name=$('a_name').value.trim()|| (email.split('@')[0]||'User');
+  if(otpSent){ verifyPhoneOtp(); return; }
+  if(!email || !email.includes('@')){ toast('Please enter a valid email'); return; }
+  if(authMode==='register' && !$('a_pass').value){ toast('Please set a password'); return; }
+  let role=authRole;
+  if(email==='admin@demo.com') role='admin';
+  const skills = role==='worker' ? ['Wiring','Fault finding','Panel work'] : [];
+  doLogin({name:name.charAt(0).toUpperCase()+name.slice(1), email, role, skills, city:'Guntur', wage:850, phone:$('a_phone').value||'9876543210'});
+}
+function doLogin(u){
+  currentUser=u; localStorage.setItem('wc_user',JSON.stringify(u));
+  closeModal('authModal'); enterApp(); toast(`Welcome, ${u.name}! 👋`);
+  if(pendingJobPost && u.role==='employer'){const category=pendingJobPost.category;openJobPostForm(category);}
+}
+function logout(){ currentUser=null; localStorage.removeItem('wc_user'); $('appShell').classList.remove('on'); $('landing').style.display='block'; $('authArea').style.display='flex'; $('userArea').style.display='none'; $('notifBtn').style.display='none'; window.scrollTo({top:0}); toast('Logged out'); }
+function enterApp(){
+  $('landing').style.display='none'; $('appShell').classList.add('on');
+  $('authArea').style.display='none'; $('userArea').style.display='flex'; $('notifBtn').style.display='grid';
+  $('userNameTop').textContent=currentUser.name; $('userRoleTop').textContent=currentUser.role==='worker'?'Worker':currentUser.role==='employer'?'Employer':'Administrator';
+  $('userAvatarTop').textContent=currentUser.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  $('sideName').textContent=currentUser.name; $('sideRole').textContent=currentUser.role==='worker'?'👷 Worker • Guntur':currentUser.role==='employer'?'🏢 Employer':'🛡️ Admin';
+  $('sideAvatar').textContent=currentUser.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  buildMenu(); renderDashboard(); renderAppJobs(); renderCandidates(); renderTracker(); renderChats(); renderMgmt(); renderProfile(); renderAdmin(); updateNotifDot();
+}
+function buildMenu(){
+  const r=currentUser.role;
+  let items=[];
+  if(r==='worker') items=[['dashboard','🏠','Dashboard'],['jobs','🔍','Find Jobs'],['tracker','📈','My Applications'],['messages','💬','Messages'],['ai','🤖','AI Assistant'],['profile','👤','Profile & Settings']];
+  else if(r==='employer') items=[['dashboard','🏠','Dashboard'],['postjob','➕','Post a Job'],['candidates','👥','Candidates'],['tracker','📈','Applications'],['messages','💬','Messages'],['management','📋','Worker Mgmt'],['ai','🤖','AI Assistant'],['profile','👤','Profile & Settings']];
+  else items=[['dashboard','🏠','Dashboard'],['admin','🛡️','Admin Panel'],['tracker','📈','All Applications'],['messages','💬','Messages'],['profile','👤','Settings']];
+  $('sideMenu').innerHTML=items.map((it,i)=>`<button class="${i===0?'active':''}" onclick="switchView('${it[0]}',this)">${it[1]} ${it[2]}</button>`).join('');
+  $('dashCta').textContent = r==='employer' ? '+ Post New Job' : r==='worker' ? '🔍 Find Jobs' : 'View Reports';
+  $('dashCta').onclick = ()=> r==='employer'?switchView('postjob'): r==='worker'?switchView('jobs'):switchView('admin');
+}
+function switchView(v,btn){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+  const map={dashboard:'view-dashboard',jobs:'view-jobs',candidates:'view-candidates',postjob:'view-postjob',tracker:'view-tracker',messages:'view-messages',management:'view-management',profile:'view-profile',admin:'view-admin',ai:'view-ai'};
+  $(map[v]).classList.add('on');
+  if(btn){ document.querySelectorAll('#sideMenu button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openAi(){ if(!currentUser){ openAuth('login'); return; } enterAppIfNeeded(); switchView('ai'); document.querySelectorAll('#sideMenu button').forEach(b=>b.classList.remove('active')); }
+function enterAppIfNeeded(){ if(!$('appShell').classList.contains('on')) enterApp(); }
+
+// ============ DASHBOARDS ============
+function renderDashboard(){
+  if(!currentUser) return;
+  const r=currentUser.role;
+  if(r==='worker'){
+    $('dashTitle').textContent=`Namaste, ${currentUser.name.split(' ')[0]} 👋`;
+    $('dashSub').textContent='Here are jobs matched for you by AI';
+    const rec=[...db.jobs].sort((a,b)=>scoreForCurrentUser(b).total-scoreForCurrentUser(a).total).slice(0,3);
+    $('kpiRow').innerHTML=`<div class="kpi"><b>12</b><span>New Matches</span></div><div class="kpi"><b>${db.applications.length}</b><span>Applications</span></div><div class="kpi"><b>3</b><span>Interviews</span></div><div class="kpi"><b>By category</b><span>Source-linked pay guide below</span></div>`;
+    $('dashContent').innerHTML=`<div class="card" style="margin-bottom:14px"><b>🎯 Top AI Recommendations for You</b><div class="grid" style="margin-top:12px">${rec.map(j=>jobCard(j)).join('')}</div></div>
+    <div class="card"><b>📈 Your Application Progress</b><div style="margin-top:10px">${db.applications.slice(0,3).map(a=>{const j=db.jobs.find(x=>x.id===a.jobId);return `<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)"><span><b>${j?j.title:'Job'}</b><div style="font-size:12px;color:var(--muted)">${a.date}</div></span><span class="pill ${a.status==='Shortlisted'?'green':a.status==='Interview'?'blue':'amber'}">${a.status}</span></div>`}).join('')}</div></div>`;
+  } else if(r==='employer'){
+    $('dashTitle').textContent=`Welcome, ${currentUser.name} 👋`;
+    $('dashSub').textContent='Your recruitment overview';
+    $('kpiRow').innerHTML=`<div class="kpi"><b>${db.jobs.length}</b><span>Active Jobs</span></div><div class="kpi"><b>${db.applications.length}</b><span>Applications</span></div><div class="kpi"><b>8</b><span>Shortlisted</span></div><div class="kpi"><b>5</b><span>Vacancies Left</span></div>`;
+    $('dashContent').innerHTML=`<div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="card"><b>🤖 AI-Recommended Candidates</b>${db.workers.slice(0,3).map(w=>`<div class="match-row"><div class="avatar" style="background:${w.color}">${w.avatar}</div><div><b style="font-size:14px">${w.name}</b><div style="font-size:12px;color:var(--muted)">${w.role} • ${w.city} • ★${w.rating}</div></div><div class="score"><b>${88+Math.floor(Math.random()*10)}%</b><div style="font-size:11px;color:var(--muted)">match</div></div></div>`).join('')}<button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="switchView('candidates')">View All Candidates →</button></div>
+      <div class="card"><b>🚨 Urgent Requirements</b>${db.jobs.filter(j=>j.urgent).map(j=>`<div style="padding:10px 0;border-bottom:1px solid var(--border)"><b style="font-size:14px">${j.title}</b><div style="font-size:12px;color:var(--muted)">${j.vac-j.filled} workers needed • ${j.city}</div></div>`).join('')}<button class="btn btn-outline btn-sm" style="margin-top:10px" onclick="switchView('postjob')">+ New Urgent Post</button></div>
+    </div>
+    <div class="card" style="margin-top:14px"><b>📋 Recent Applications</b><div style="overflow:auto"><table class="table"><thead><tr><th>Worker</th><th>Job</th><th>Match</th><th>Status</th><th>Action</th></tr></thead><tbody>${db.applications.map(a=>{const j=db.jobs.find(x=>x.id===a.jobId);return `<tr><td><b>${a.worker}</b></td><td>${j?j.title:'-'}</td><td><b style="color:var(--blue)">${a.match}%</b></td><td><span class="pill ${a.status==='Shortlisted'?'green':'amber'}">${a.status}</span></td><td><button class="btn btn-primary btn-sm" onclick="shortlist(${a.id})">Shortlist</button></td></tr>`}).join('')}</tbody></table></div></div>`;
+  } else {
+    $('dashTitle').textContent='Admin Overview 🛡️'; $('dashSub').textContent='Platform health & moderation';
+    $('kpiRow').innerHTML=`<div class="kpi"><b>2.4L</b><span>Users</span></div><div class="kpi"><b>45K</b><span>Active Jobs</span></div><div class="kpi"><b>23</b><span>Complaints</span></div><div class="kpi"><b>INR 4.2L</b><span>Revenue</span></div>`;
+    $('dashContent').innerHTML=`<div class="card"><b>Quick Actions</b><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" onclick="switchView('admin')">Review Suspicious Jobs</button><button class="btn btn-outline btn-sm" onclick="toast('User verification queue opened')">Verify Users</button><button class="btn btn-outline btn-sm" onclick="toast('Analytics exported ✓')">Export Analytics</button></div></div>`;
+  }
+}
+function shortlist(id){ const a=db.applications.find(x=>x.id===id); if(a){ a.status='Shortlisted'; saveDB(); renderDashboard(); renderTracker(); toast(`✅ ${a.worker} shortlisted! Interview invite sent.`); } }
+function renderAppJobs(){ if(!currentUser) return; const q=($('appSearch').value||'').toLowerCase(); let list=[...db.jobs]; if(q) list=list.filter(j=>(j.title+j.company+j.skills.join(' ')).toLowerCase().includes(q)); list.sort((a,b)=>scoreForCurrentUser(b).total-scoreForCurrentUser(a).total); $('appJobsGrid').innerHTML=workSections(list,'account','',!q)||'<div class="empty">No jobs found</div>'; }
+function renderCandidates(){
+  $('candidatesList').innerHTML=db.workers.map(w=>`<div class="card" style="margin-bottom:12px"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="avatar" style="width:56px;height:56px;background:${w.color};font-size:18px">${w.avatar}</div><div style="flex:1;min-width:200px"><b style="font-size:16px">${w.name}</b> <span class="pill green">✓ Verified</span><div style="color:var(--muted);font-size:13px">${w.role} • ${w.city} • ${w.dist} km • ★${w.rating} (${w.jobs} jobs)</div><div class="tags">${w.skills.map(s=>`<span class="tag">${s}</span>`).join('')}<span class="tag green">${w.exp}</span></div></div><div style="text-align:right"><div style="font-weight:800;color:var(--green)">${workerPay(w)}</div><div style="font-size:12px;color:var(--muted)">${w.avail}</div><div style="margin-top:8px;display:flex;gap:6px"><button class="btn btn-primary btn-sm" onclick="toast('Message sent to ${w.name} ✓')">💬 Message</button><button class="btn btn-outline btn-sm" onclick="toast('Interview invite sent to ${w.name}')">📅 Interview</button></div></div></div><div style="margin-top:10px;background:var(--bg);border-radius:10px;padding:8px 12px;font-size:13px"><b>🤖 AI Fit:</b> Strong skill match • Within budget • Available now • ${w.dist} km away</div></div>`).join('');
+}
+function renderTracker(){
+  $('trackerList').innerHTML=db.applications.map(a=>{const j=db.jobs.find(x=>x.id===a.jobId); const idx=PIPELINE.indexOf(a.status); return `<div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><b>${j?j.title:'Job'} — ${a.worker}</b><div style="font-size:13px;color:var(--muted)">${j?j.company:''} • ${a.date} • Match ${a.match}%</div></div><span class="pill ${a.status==='Shortlisted'?'green':'blue'}">${a.status}</span></div><div class="pipeline">${PIPELINE.map((s,i)=>`<div class="pipe-step ${i<idx?'done':i===idx?'now':''}">${s}</div>`).join('')}</div><div style="display:flex;gap:8px;margin-top:6px"><button class="btn btn-outline btn-sm" onclick="advance(${a.id})">Advance Stage →</button><button class="btn btn-outline btn-sm" onclick="toast('Message opened')">💬 Message</button></div></div>`}).join('')||'<div class="empty">No applications yet</div>';
+}
+function advance(id){ const a=db.applications.find(x=>x.id===id); const i=PIPELINE.indexOf(a.status); if(i<PIPELINE.length-1){ a.status=PIPELINE[i+1]; saveDB(); renderTracker(); renderDashboard(); toast(`Status updated to ${a.status} ✓`); } }
+function renderMgmt(){
+  $('mgmtBody').innerHTML=db.workers.slice(0,5).map((w,i)=>`<tr><td><b>${w.name}</b><div style="font-size:12px;color:var(--muted)">${w.city}</div></td><td>${w.role}</td><td><span class="pill green">Present</span></td><td>8 AM - 6 PM</td><td>${workerPay(w)}</td><td><span class="pill blue">Active</span></td><td><button class="btn btn-outline btn-sm" onclick="openPayGuide()">View Estimate</button></td></tr>`).join('');
+}
+function renderProfile(){
+  if(!currentUser) return;
+  $('profName').textContent=currentUser.name; $('profMeta').textContent=(currentUser.role==='worker'?'Worker':'Employer')+' • '+(currentUser.email||'');
+  $('profAvatar').textContent=currentUser.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  $('p_name').value=currentUser.name; $('p_phone').value=currentUser.phone||'9876543210'; $('p_city').value=currentUser.city||'Guntur'; $('p_skills').value=(currentUser.skills||[]).join(', '); $('p_wage').value=currentUser.wage||850;
+}
+function saveProfile(){ currentUser.name=$('p_name').value; currentUser.phone=$('p_phone').value; currentUser.city=$('p_city').value; currentUser.skills=$('p_skills').value.split(',').map(s=>s.trim()).filter(Boolean); currentUser.wage=parseInt($('p_wage').value)||850; localStorage.setItem('wc_user',JSON.stringify(currentUser)); enterApp(); toast('Profile saved ✓ AI recommendations updated!'); }
+function renderAdmin(){
+  $('adminFlags').innerHTML=[{t:'Job: "High salary, pay INR 5000 joining fee" — Suspicious fee request',s:'High'},{t:'Employer: New account, 3 jobs flagged',s:'Medium'},{t:'Worker complaint: Wage not paid (2 days)',s:'Medium'}].map(f=>`<div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px">${f.t}</span><span class="pill ${f.s==='High'?'red':'amber'}">${f.s}</span></div>`).join('')+`<button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="toast('Moderation action taken ✓')">Take Action</button>`;
+}
+
+// ============ MESSAGES ============
+function renderChats(){
+  $('chatList').innerHTML='<b style="padding:6px 8px;display:block">Conversations</b>'+db.chats.map(c=>`<button onclick="openChat(${c.id})" style="width:100%;text-align:left;padding:11px 10px;border-radius:12px;background:${c.id===activeChat?'var(--blue-light)':'transparent'};border:1px solid ${c.id===activeChat?'#BFDBFE':'transparent'};margin-bottom:4px"><b style="font-size:14px">${c.with}</b><div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.last}</div><div style="font-size:11px;color:var(--muted)">${c.role} • ${c.time} ${c.unread?`• <b style="color:var(--blue)">${c.unread} new</b>`:''}</div></button>`).join('');
+  openChat(activeChat,true);
+}
+function openChat(id,keep){
+  activeChat=id; const c=db.chats.find(x=>x.id===id); if(!c) return;
+  $('chatTitle').textContent=c.with;
+  $('chatMsgs').innerHTML=c.msgs.map(m=>`<div class="msg ${m.me?'me':'them'}">${m.t}</div>`).join('');
+  $('chatMsgs').scrollTop=9999;
+  if(!keep) renderChatsListOnly();
+}
+function renderChatsListOnly(){ $('chatList').innerHTML='<b style="padding:6px 8px;display:block">Conversations</b>'+db.chats.map(c=>`<button onclick="openChat(${c.id})" style="width:100%;text-align:left;padding:11px 10px;border-radius:12px;background:${c.id===activeChat?'var(--blue-light)':'transparent'};margin-bottom:4px"><b style="font-size:14px">${c.with}</b><div style="font-size:12px;color:var(--muted)">${c.last}</div></button>`).join(''); }
+function sendMsg(){
+  const v=$('chatInput').value.trim(); if(!v) return;
+  const c=db.chats.find(x=>x.id===activeChat); c.msgs.push({me:true,t:v}); c.last=v; $('chatInput').value='';
+  $('chatMsgs').innerHTML=c.msgs.map(m=>`<div class="msg ${m.me?'me':'them'}">${m.t}</div>`).join(''); $('chatMsgs').scrollTop=9999;
+  setTimeout(()=>{ c.msgs.push({me:false,t:'Thanks for your message! I will confirm shortly. ✓'}); $('chatMsgs').innerHTML=c.msgs.map(m=>`<div class="msg ${m.me?'me':'them'}">${m.t}</div>`).join(''); $('chatMsgs').scrollTop=9999; },900);
+}
+
+// ============ NOTIFICATIONS ============
+function updateNotifDot(){ const un=db.notifications.filter(n=>!n.read).length; $('notifDot').style.display=un?'block':'none'; }
+function openNotifications(){ $('notifList').innerHTML=db.notifications.map(n=>`<div style="padding:12px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;background:${n.read?'var(--card)':'var(--blue-light)'}"><div style="font-size:14px">${n.t}</div><div style="font-size:12px;color:var(--muted);margin-top:4px">${n.time}</div></div>`).join(''); $('notifModal').classList.add('on'); db.notifications.forEach(n=>n.read=true); saveDB(); setTimeout(updateNotifDot,500); }
+
+// ============ AI ============
+function generateJobFromAI(){
+  const txt=$('aiJobInput').value.trim(); if(!txt){ toast('Describe your requirement first'); return; }
+  const out=parseJobText(txt);
+  $('aiJobOutput').innerHTML=`<b>✅ Structured Listing Generated:</b><br>Title: <b>${out.title}</b> • Workers: <b>${out.vac}</b> • Proposed pay: <b>${out.salary} INR/day</b> • City: <b>${out.city}</b><br>Skills: ${out.skills.join(', ')}<br><button class="btn btn-primary btn-sm" style="margin-top:8px" onclick="publishFromAI(${JSON.stringify(out).replace(/"/g,'&quot;')})">Publish This Job →</button>`;
+  toast('AI generated your job listing ✨');
+}
+function parseJobText(txt){
+  const lower=txt.toLowerCase();
+  let title='Work Requirement', cat='Other', vac=2, salary=700, city='Guntur';
+  if(lower.includes('electric')){ title='Electrician'; cat='Electrician'; }
+  if(lower.includes('plumb')){ title='Plumber'; cat='Plumber'; }
+  if(lower.includes('deliver')){ title='Delivery Rider'; cat='Delivery'; }
+  if(lower.includes('construct')||lower.includes('mason')||lower.includes('helper')){ title='Construction Worker'; cat='Construction'; }
+  if(/farm|harvest|crop|agricultur|sowing|weeding/.test(lower)){title='Farm Worker';cat='Agriculture';}
+  else if(/clean|housekeep/.test(lower)){title='Cleaning Helper';cat='Cleaning';}
+  else if(/garden/.test(lower)){title='Gardening Helper';cat='Gardening';}
+  else if(/load|unload/.test(lower)){title='Loading Helper';cat='Loading';}
+  else if(/pack/.test(lower)){title='Packing Helper';cat='Packing';}
+  if(/pet|dog|cat care/.test(lower)){title='Pet Caretaker';cat='Pet Caretaker';}
+  else if(/secur|guard|watchman/.test(lower)){title='Security Guard';cat='Security Guard';}
+  else if(/paint/.test(lower)){title='Painter';cat='Painter';}
+  else if(/water\s*can|water supplier|drinking water/.test(lower)){title='Water Can Supplier';cat='Water Can Supplier';}
+  else if(/water service|tank clean|pump/.test(lower)){title='Water Service';cat='Water Service';}
+  else if(/teach|tutor|tuition/.test(lower)){title='Home Teacher';cat='Home Teacher';}
+  else if(/carpent|campent|woodwork|furniture/.test(lower)){title='Carpenter';cat='Carpenter';}
+  const vacM=txt.match(/(\d+)\s*(worker|electrician|plumber|person)/i); if(vacM) vac=parseInt(vacM[1]);
+  const salM=txt.match(/(?:INR)?\s*(\d{3,5})/); if(salM) salary=parseInt(salM[1]);
+  const cities=['Guntur','Vijayawada','Hyderabad','Bengaluru','Chennai']; cities.forEach(c=>{ if(lower.includes(c.toLowerCase())) city=c; });
+  const skills=[]; if(lower.includes('wiring')) skills.push('Wiring'); if(lower.includes('tool')) skills.push('Own tools'); if(lower.includes('driving')||lower.includes('bike')) skills.push('Driving'); if(!skills.length) skills.push('General work');
+  return {title,cat,vac,salary,city,skills,desc:txt};
+}
+function publishFromAI(out){ if(typeof out==='string') out=JSON.parse(out); db.jobs.unshift({id:Date.now(),title:out.title+' — '+out.city,company:currentUser?currentUser.name:'Your Company',cat:out.cat,type:'Daily Wage',salary:out.salary,salType:'per day',city:out.city,dist:2.5,skills:out.skills,exp:'Fresher OK',vac:out.vac,filled:0,urgent:false,verified:true,posted:'Just now',desc:out.desc,benefits:'As per company policy',hours:'9 AM - 6 PM',featured:false}); saveDB(); renderJobs(); toast('🎉 Job published successfully!'); }
+function aiFillForm(){
+  const txt=$('postAiText').value.trim(); if(!txt){ toast('Describe your need first'); return; }
+  const o=parseJobText(txt);
+  $('f_title').value=o.title; $('f_cat').value=o.cat; $('f_vac').value=o.vac; $('f_salary').value=o.salary; $('f_city').value=o.city; $('f_skills').value=o.skills.join(', '); $('f_desc').value=o.desc;
+  $('postAiOut').textContent=`✅ AI filled the form: ${o.title}, ${o.vac} workers, proposed ${o.salary} INR/day in ${o.city}. Review & publish!`;
+  toast('AI filled your job form ✨');
+}
+function jobFormData(){
+ const get=id=>$(id).value.trim();
+ return {title:get('f_title'),cat:get('f_cat'),vac:Number(get('f_vac')),salary:Number(get('f_salary')),salType:get('f_saltype'),city:get('f_city'),type:get('f_type'),exp:get('f_exp'),joiningDate:get('f_join'),urgency:get('f_urg'),skills:get('f_skills'),desc:get('f_desc'),hours:get('f_hours'),benefits:get('f_benefits'),featured:$('f_featured').checked};
+}
+function postFormError(message,field){$('postError').textContent=message;if(field){$(field).setAttribute('aria-invalid','true');$(field).focus();}toast(message);}
+function publishJob(){
+ if(!currentUser || currentUser.role!=='employer'){startJobPost();return;}
+ const f=jobFormData();
+ for(const id of ['f_title','f_salary','f_city','f_vac'])$(id).removeAttribute('aria-invalid');
+ if(!f.title)return postFormError('Enter a job title.','f_title');
+ if(!WORK_CATEGORIES.some(c=>c.name===f.cat))return postFormError('Choose a work category.','f_cat');
+ if(!Number.isFinite(f.salary)||f.salary<=0)return postFormError('Enter a pay amount greater than zero.','f_salary');
+ if(!f.city)return postFormError('Enter the city where the work is needed.','f_city');
+ if(!Number.isInteger(f.vac)||f.vac<1)return postFormError('Enter a whole number of workers, at least 1.','f_vac');
+ const id=Date.now();
+ const job={id,title:f.title,company:currentUser.name,employerEmail:currentUser.email||'',employerPhone:currentUser.phone||'',cat:f.cat,type:f.type,salary:f.salary,salType:f.salType,city:f.city,dist:2,locationIsDemo:true,skills:f.skills.split(',').map(v=>v.trim()).filter(Boolean),exp:f.exp,vac:f.vac,filled:0,urgent:f.urgency==='urgent',verified:false,posted:'Just now',desc:f.desc||'Confirm work details directly with the employer.',benefits:f.benefits||'Agree benefits with employer',hours:f.hours||'Agree working hours',joiningDate:f.joiningDate,featured:f.featured};
+ db.jobs.unshift(job);
+ try{saveDB();}catch(e){db.jobs=db.jobs.filter(j=>j.id!==id);return postFormError('Could not save this post. Browser storage may be full or disabled. Your form has been kept.');}
+ localStorage.removeItem('anvitti_job_draft');
+ $('postError').textContent=''; $('publishJobBtn').disabled=true;
+ renderJobs();renderAppJobs();renderDashboard();
+ const panel=$('postResult');panel.replaceChildren();
+ const heading=document.createElement('h3');heading.textContent='Job posted in this browser';panel.append(heading);
+ const summary=document.createElement('p');summary.textContent=f.title+' · '+f.cat+' · '+f.city+' · '+f.salary+' INR '+f.salType;panel.append(summary);
+ const note=document.createElement('p');note.textContent='Your requirement appears in its work category below. This is a local demo post, not a live public listing. No workers have been notified.';panel.append(note);
+ const view=document.createElement('button');view.className='btn btn-primary';view.textContent='View my posted job';view.onclick=()=>viewPostedJob(id);panel.append(view);
+ const another=document.createElement('button');another.className='btn btn-outline';another.style.margin='10px';another.textContent='Post another job';another.onclick=resetJobPostForm;panel.append(another);
+ panel.hidden=false;$('jobPostFields').hidden=true;panel.focus();panel.scrollIntoView({block:'center'});
+ toast('Job saved. View it in its work category.');
+}
+function viewPostedJob(id){
+ const job=db.jobs.find(j=>j.id===id);if(!job)return;
+ goLanding();resetFilters();activeCat=job.cat;renderJobs();
+ $('heroSearch').value=job.title;renderJobs();$('jobsSec').scrollIntoView({block:'start'});
+}
+function resetJobPostForm(){
+ for(const id of ['f_title','f_salary','f_city','f_skills','f_desc','f_hours','f_benefits','f_join'])$(id).value='';
+ $('f_vac').value='1';$('f_featured').checked=false;
+ openJobPostForm();
+}
+function saveDraft(){
+ try{localStorage.setItem('anvitti_job_draft',JSON.stringify(jobFormData()));$('postError').textContent='Draft saved in this browser. It will be restored when you reopen this page.';toast('Draft saved in this browser.');}
+ catch(e){postFormError('Unable to save the draft. Check your browser storage settings.');}
+}
+function restoreJobDraft(){
+ try{
+ const draft=JSON.parse(localStorage.getItem('anvitti_job_draft')||'null');if(!draft)return;
+ const fields={title:'f_title',cat:'f_cat',vac:'f_vac',salary:'f_salary',salType:'f_saltype',city:'f_city',type:'f_type',exp:'f_exp',joiningDate:'f_join',urgency:'f_urg',skills:'f_skills',desc:'f_desc',hours:'f_hours',benefits:'f_benefits'};
+ for(const [key,id] of Object.entries(fields))if(draft[key]!==undefined)$(id).value=String(draft[key]);
+ $('f_featured').checked=!!draft.featured;
+ }catch(e){localStorage.removeItem('anvitti_job_draft');}
+}
+function aiQuick(q){ $('aiInput').value=q; sendAi(); }
+function sendAi(){
+  const v=$('aiInput').value.trim(); if(!v) return;
+  $('aiMsgs').innerHTML+=`<div class="msg me">${v}</div>`; $('aiInput').value=''; $('aiMsgs').scrollTop=9999;
+  setTimeout(()=>{
+    let reply='';
+    const low=v.toLowerCase();
+    if(low.includes('job')||low.includes('match')||low.includes('find')){
+      const top=[...db.jobs].sort((a,b)=>scoreForCurrentUser(b).total-scoreForCurrentUser(a).total).slice(0,2);
+      reply=`I found ${top.length} best matches for you:<br><br>`+top.map(j=>`• <b>${j.title}</b> at ${j.company} — ${scoreForCurrentUser(j).total}% match, ${fmtSalary(j)}, ${j.dist} km away. ${j.urgent?'🚨 Urgent hiring!':''}`).join('<br>')+`<br><br>Tap "Apply Now" on any job to apply instantly.`;
+    } else if(low.includes('resume')){
+      reply=`Here's your AI-generated resume summary:<br><br><b>${currentUser?currentUser.name:'Your Name'}</b> — ${currentUser&&currentUser.skills?currentUser.skills.join(', '):'Skilled Worker'}<br>Experience: 4 years • Location: ${currentUser?currentUser.city:'Guntur'} • Expected pay: confirm your preferred amount and pay period<br><br>✅ Strengths: Reliable, punctual, own tools<br>📄 Download ready! Go to Profile → Generate AI Resume.`;
+    } else if(low.includes('interview')){
+      reply=`Top interview questions for Electrician:<br>1. How do you test for a short circuit?<br>2. Which safety precautions do you follow?<br>3. Can you read a wiring diagram?<br>4. What tools do you carry?<br><br>💡 Tip: Mention your years of experience and show your tools.`;
+    } else if(low.includes('urgent')){
+      const u=db.jobs.filter(j=>j.urgent);
+      reply=`🚨 ${u.length} urgent jobs right now:<br><br>`+u.map(j=>`• <b>${j.title}</b> — ${j.company}, ${j.city}, ${fmtSalary(j)}`).join('<br>')+`<br><br>These employers are hiring immediately. Apply fast!`;
+    } else {
+      reply=`I can help you find jobs, generate a resume, prepare for interviews, or explain matches. Try asking: "Find jobs matching my skills" or "Urgent jobs near me".`;
+    }
+    $('aiMsgs').innerHTML+=`<div class="msg them">${reply}</div>`; $('aiMsgs').scrollTop=9999;
+  },700);
+}
+
+function setReadingSize(large){document.body.classList.toggle('large-text',large);localStorage.setItem('anvitti_large_text',String(large));}
+// ============ INIT ============
+setReadingSize(localStorage.getItem('anvitti_large_text')==='true');
+for(const j of db.jobs){if(isDemoJob(j)&&j.salType!=='per month'&&['Guntur','Vijayawada'].includes(j.city)&&PAY_GUIDE[j.cat]){const r=PAY_GUIDE[j.cat];j.salary=Math.round((r.min+r.max)/2);}}
+saveDB();
+setupWorkCategories();
+restoreJobDraft();
+renderPayGuide();
+renderJobs();
+setLang(localStorage.getItem('anvitti_language')||'en');
+if(currentUser){ enterApp(); }
+</script>
+</body>
+</html>
